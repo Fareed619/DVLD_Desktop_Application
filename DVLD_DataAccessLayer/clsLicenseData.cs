@@ -48,9 +48,6 @@ namespace DVLD_DataAccessLayer {
 
 
 
-
-
-
         static public DataTable ListLicenses() {
 
             DataTable Licenses = new DataTable();
@@ -97,6 +94,44 @@ namespace DVLD_DataAccessLayer {
             SqlCommand Command = new SqlCommand(query, Connection);
 
             Command.Parameters.AddWithValue("@LicenseID", LicenseID);
+
+            try {
+                Connection.Open();
+
+                SqlDataReader reader = Command.ExecuteReader();
+
+                if (reader.Read()) {
+
+                    License = _MapReaderLicenseDTO(reader);
+                }
+                else {
+                    License = null;
+                }
+
+            }
+            catch (Exception Ex) {
+
+                License = null;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return License;
+        }
+
+        static public clsLicenseDTO FindByApplicationID(int ApplicationID) {
+
+            clsLicenseDTO License;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = "SELECT * FROM Licenses  WHERE ApplicationID = @ApplicationID ; ";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
 
             try {
                 Connection.Open();

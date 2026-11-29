@@ -140,6 +140,17 @@ namespace DVLD_BusinessLogicLayer {
             }
         }
 
+        static public clsLicense FindByApplicationID(int applicationID) {
+            clsLicenseDTO DTO = clsLicenseData.FindByApplicationID(applicationID);
+
+            if (DTO == null) return null;
+
+            else {
+                return _MapLicenseDTOToLicense(DTO);
+            }
+        }
+
+
         static public bool Delete(int licenseID) {
 
             return clsLicenseData.Delete(licenseID);
