@@ -1,0 +1,187 @@
+﻿using DVLD_DataAccessLayer;
+using DVLD_SharedDTO;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DVLD_BusinessLogicLayer {
+    public class clsLicense {
+
+        static private clsLicense _MapLicenseDTOToLicense(clsLicenseDTO DTO) {
+
+            return new clsLicense(
+
+             licenseID: DTO.LicenseID,
+             applicationID: DTO.ApplicationID,
+             driverID: DTO.DriverID,
+             licenseClassID: DTO.LicenseClassID,
+             createdByUserID: DTO.CreatedByUserID,
+             issueDate: DTO.IssueDate,
+             expirationDate: DTO.ExpirationDate,
+             issueReason: (enIssueReason)DTO.IssueReason,
+             notes: DTO.Notes,
+             isActive: DTO.IsActive,
+             paidFees: DTO.PaidFees
+           );
+        }
+
+        static private clsLicenseDTO _MapLicenseToLicenseDTO(clsLicense License) {
+
+            return new clsLicenseDTO(
+
+             licenseID: License.LicenseID,
+             applicationID: License.ApplicationID,
+             driverID: License.DriverID,
+             licenseClassID: License.LicenseClassID,
+             createdByUserID: License.CreatedByUserID,
+             issueDate: License.IssueDate,
+             expirationDate: License.ExpirationDate,
+             issueReason: (byte)License.IssueReason,
+             notes: License.Notes,
+             isActive: License.IsActive,
+             paidFees: License.PaidFees
+           );
+        }
+
+
+
+
+        enum enMode { AddNew = 1, Update = 2 }
+        enMode _Mode = enMode.AddNew;
+
+        public enum enIssueReason  { FirstTime = 1, Renew = 2, ReplacementForDamage = 3, ReplacementForLost = 4 }
+
+
+
+        public int LicenseID { get; set; }
+        public int ApplicationID { get; set; }
+        public int LicenseClassID { get; set; }
+        public int DriverID { get; set; }
+        public int CreatedByUserID { get; set; }
+        public DateTime IssueDate { get; set; }
+        public DateTime ExpirationDate { get; set; }
+        public enIssueReason IssueReason { get; set; }
+        public string Notes { get; set; }
+        public bool IsActive { get; set; }
+        public float PaidFees { get; set; }
+
+
+        // Composition
+        public clsApplication Application;
+        public clsLicenseClass LicenseClass;
+        public clsDriver Driver;
+        public clsUser CreatedByUser;
+
+
+        //AddNew Constructor
+        public clsLicense() {
+            this.LicenseID = -1;
+            this.ApplicationID = -1;
+            this.DriverID = -1;
+            this.CreatedByUserID = -1;
+            this.IssueDate = DateTime.Now;
+            this.ExpirationDate = DateTime.Now;
+            this.IssueReason = enIssueReason.FirstTime;
+            this.Notes = "";
+            this.IsActive = false;
+            this.PaidFees = 0;
+
+            this._Mode = enMode.AddNew;
+
+        }
+
+        //Update Constructor
+        private clsLicense(int licenseID, int applicationID, int driverID, int licenseClassID,  int createdByUserID, DateTime issueDate, DateTime expirationDate, enIssueReason issueReason, string notes, bool isActive, float paidFees) {
+
+            this.LicenseID = licenseID;
+            this.ApplicationID = applicationID;
+            this.DriverID = driverID;
+            this.LicenseClassID = licenseClassID;
+            this.CreatedByUserID = createdByUserID;
+            this.IssueDate = issueDate;
+            this.ExpirationDate = expirationDate;
+            this.IssueReason = issueReason;
+            this.Notes = notes;
+            this.IsActive = isActive;
+            this.PaidFees = paidFees;
+
+            this.Application = clsApplication.Find(this.ApplicationID);
+            this.LicenseClass = clsLicenseClass.Find(this.LicenseClassID);
+            this.Driver = clsDriver.Find(this.DriverID);
+            this.CreatedByUser = clsUser.Find(this.CreatedByUserID);
+
+            this._Mode = enMode.Update;
+
+        }
+
+
+
+
+
+
+        static public DataTable ListLicenses() {
+
+            return clsLicenseData.ListLicenses();
+        }
+
+        static public clsLicense Find(int licenseID) {
+
+            clsLicenseDTO DTO = clsLicenseData.Find(licenseID);
+
+            if (DTO == null) return null;
+
+            else {
+                return _MapLicenseDTOToLicense(DTO);
+            }
+        }
+
+        static public bool Delete(int licenseID) {
+
+            return clsLicenseData.Delete(licenseID);
+        }
+
+
+        // Add
+        private bool _AddNewLicense() {
+
+            this.LicenseID = clsLicenseData.AddNewLicense(_MapLicenseToLicenseDTO(this));
+
+            if (this.LicenseID != -1) {
+                this._Mode = enMode.Update;
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+
+
+        // Update
+        private bool _UpdateLicense() {
+
+            return clsLicenseData.Update(_MapLicenseToLicenseDTO(this));
+        }
+
+
+        public bool Save() {
+
+            switch (this._Mode) {
+                case enMode.AddNew:
+                    return _AddNewLicense();
+
+                case enMode.Update:
+                    return _UpdateLicense();
+
+                default:
+                    return false;
+            }
+        }
+
+
+    }
+}

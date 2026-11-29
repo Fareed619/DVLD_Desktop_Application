@@ -92,7 +92,7 @@ namespace DVLD_DataAccessLayer {
 
         }
 
-        static public int AddUser(int PersonID,  int CreatedByUserID,  DateTime CreatedDate) {
+        static public int AddNewDriver(int PersonID,  int CreatedByUserID,  DateTime CreatedDate) {
 
             int UserID = -1;
 
@@ -135,7 +135,7 @@ namespace DVLD_DataAccessLayer {
 
         }
 
-        static public bool UpdateUser(int DriverID, int PersonID, int CreatedByUserID, DateTime CreatedDate) {
+        static public bool Update(int DriverID, int PersonID, int CreatedByUserID, DateTime CreatedDate) {
 
             int rowAffacted = 0;
 
@@ -171,7 +171,7 @@ namespace DVLD_DataAccessLayer {
 
         }
 
-        static public bool DeleteUser(int DriverID) {
+        static public bool Delete(int DriverID) {
 
             int rowAffacted = 0;
 
