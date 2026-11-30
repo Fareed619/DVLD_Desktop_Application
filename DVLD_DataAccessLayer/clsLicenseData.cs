@@ -83,6 +83,110 @@ namespace DVLD_DataAccessLayer {
             return Licenses;
         }
 
+
+        static public DataTable GetAllLicensesForPerson(string NationalNo) {
+            DataTable Licenses = new DataTable();
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT
+	                            LicenseID,
+	                            Applications.ApplicationID,
+	                            LicenseClasses.ClassName,
+	                            IssueDate,
+	                            ExpirationDate,
+	                            IsActive
+	
+                            FROM Licenses
+                            INNER JOIN Applications
+	                            ON Licenses.ApplicationID = Applications.ApplicationID
+                            INNER JOIN People
+	                            ON Applications.ApplicantPersonID = People.PersonID
+                            INNER JOIN LicenseClasses
+	                            ON Licenses.LicenseClass = LicenseClasses.LicenseClassID
+
+                            WHERE People.NationalNo = @NationalNo;  ";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@NationalNo", NationalNo);
+
+            try {
+                Connection.Open();
+
+                SqlDataReader reader = Command.ExecuteReader();
+
+                if (reader.HasRows) {
+                    Licenses.Load(reader);
+                }
+                else {
+                    Licenses = null;
+                }
+
+            }
+            catch (Exception Ex) {
+
+                Licenses = null;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return Licenses;
+        }
+        static public DataTable GetAllLicensesForPerson(int PersonID) {
+            DataTable Licenses = new DataTable();
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT
+	                            LicenseID,
+	                            Applications.ApplicationID,
+	                            LicenseClasses.ClassName,
+	                            IssueDate,
+	                            ExpirationDate,
+	                            IsActive
+	
+                            FROM Licenses
+                            INNER JOIN Applications
+	                            ON Licenses.ApplicationID = Applications.ApplicationID
+                            INNER JOIN People
+	                            ON Applications.ApplicantPersonID = People.PersonID
+                            INNER JOIN LicenseClasses
+	                            ON Licenses.LicenseClass = LicenseClasses.LicenseClassID
+
+                            WHERE People.PersonID = @PersonID;  ";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@PersonID", PersonID);
+
+            try {
+                Connection.Open();
+
+                SqlDataReader reader = Command.ExecuteReader();
+
+                if (reader.HasRows) {
+                    Licenses.Load(reader);
+                }
+                else {
+                    Licenses = null;
+                }
+
+            }
+            catch (Exception Ex) {
+
+                Licenses = null;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return Licenses;
+        }
+
         static public clsLicenseDTO Find(int LicenseID) {
 
             clsLicenseDTO License;

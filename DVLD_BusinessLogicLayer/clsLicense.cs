@@ -129,6 +129,14 @@ namespace DVLD_BusinessLogicLayer {
             return clsLicenseData.ListLicenses();
         }
 
+        static public DataTable GetAllLocalLicensesForPerson(int PersonID) {
+            return clsLicenseData.GetAllLicensesForPerson(PersonID);
+        }
+
+        static public DataTable GetAllLocalLicensesForPerson(string NatinoalNo) {
+            return clsLicenseData.GetAllLicensesForPerson(NatinoalNo);
+        }
+
         static public clsLicense Find(int licenseID) {
 
             clsLicenseDTO DTO = clsLicenseData.Find(licenseID);
