@@ -1,4 +1,5 @@
 ﻿using DVLD_BusinessLogicLayer;
+using DVLD_PresentationLayer.Licenses;
 using DVLD_PresentationLayer.Tests.Test_Appointments;
 using System;
 using System.Collections.Generic;
@@ -270,10 +271,15 @@ namespace DVLD_PresentationLayer.Applications.Local_License {
                 }
 
                 if(ApplicationStatus == "COMPLETED") {
-                    showApplicationDetailsToolStripMenuItem.Enabled = true;
+                    showLicenseToolStripMenuItem.Enabled = true;
+                    cancelToolStripMenuItem.Enabled = false;
+                    scheduleTestToolStripMenuItem.Enabled = false;
+                    issueDrivingLicenseFirstTimeToolStripMenuItem1.Enabled = false;
+                    deleteApplicationToolStripMenuItem.Enabled = false;
+                    editApplicationToolStripMenuItem.Enabled = false;
                 }
                 else {
-                    showApplicationDetailsToolStripMenuItem.Enabled = false;
+                    showLicenseToolStripMenuItem.Enabled = false;
                 }
 
             }
@@ -335,6 +341,22 @@ namespace DVLD_PresentationLayer.Applications.Local_License {
             frm.ShowDialog();
         }
 
+        private void issueDrivingLicenseFirstTimeToolStripMenuItem1_Click(object sender, EventArgs e) {
+            frmIssueLicense frm = new frmIssueLicense((int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
+            frm.LicenseIssued += _OnDataUpdated;
+            frm.ShowDialog();
+        }
 
+        private void showPersonLicesneHistoryToolStripMenuItem1_Click(object sender, EventArgs e) {
+
+            frmLicenseHistory frm = new frmLicenseHistory((string)dgvLocalApplications.CurrentRow.Cells["NationalNo"].Value);
+            frm.ShowDialog();
+        }
+
+        private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e) {
+
+            frmShowLicenseInfo frm = new frmShowLicenseInfo((int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
+            frm.ShowDialog();
+        }
     }
 }

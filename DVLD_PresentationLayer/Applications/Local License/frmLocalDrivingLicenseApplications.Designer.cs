@@ -46,6 +46,8 @@
             this.streetTestToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.issueDrivingLicenseFirstTimeToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.showLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
+            this.showPersonLicesneHistoryToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.label1 = new System.Windows.Forms.Label();
             this.btnAddLocalApplication = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
@@ -146,9 +148,11 @@
             this.toolStripSeparator3,
             this.scheduleTestToolStripMenuItem,
             this.issueDrivingLicenseFirstTimeToolStripMenuItem1,
-            this.showLicenseToolStripMenuItem});
+            this.showLicenseToolStripMenuItem,
+            this.toolStripSeparator4,
+            this.showPersonLicesneHistoryToolStripMenuItem1});
             this.cmsLocalDrivingLicense.Name = "cmsLocalDrivingLicense";
-            this.cmsLocalDrivingLicense.Size = new System.Drawing.Size(387, 437);
+            this.cmsLocalDrivingLicense.Size = new System.Drawing.Size(387, 469);
             // 
             // showApplicationDetailsToolStripMenuItem
             // 
@@ -261,6 +265,7 @@
             this.issueDrivingLicenseFirstTimeToolStripMenuItem1.Name = "issueDrivingLicenseFirstTimeToolStripMenuItem1";
             this.issueDrivingLicenseFirstTimeToolStripMenuItem1.Size = new System.Drawing.Size(386, 54);
             this.issueDrivingLicenseFirstTimeToolStripMenuItem1.Text = "Issue Driving License (First Time)";
+            this.issueDrivingLicenseFirstTimeToolStripMenuItem1.Click += new System.EventHandler(this.issueDrivingLicenseFirstTimeToolStripMenuItem1_Click);
             // 
             // showLicenseToolStripMenuItem
             // 
@@ -270,6 +275,22 @@
             this.showLicenseToolStripMenuItem.Name = "showLicenseToolStripMenuItem";
             this.showLicenseToolStripMenuItem.Size = new System.Drawing.Size(386, 54);
             this.showLicenseToolStripMenuItem.Text = "Show License";
+            this.showLicenseToolStripMenuItem.Click += new System.EventHandler(this.showLicenseToolStripMenuItem_Click);
+            // 
+            // toolStripSeparator4
+            // 
+            this.toolStripSeparator4.Name = "toolStripSeparator4";
+            this.toolStripSeparator4.Size = new System.Drawing.Size(383, 6);
+            // 
+            // showPersonLicesneHistoryToolStripMenuItem1
+            // 
+            this.showPersonLicesneHistoryToolStripMenuItem1.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.showPersonLicesneHistoryToolStripMenuItem1.Image = global::DVLD_PresentationLayer.Properties.Resources.PersonLicenseHistory_32;
+            this.showPersonLicesneHistoryToolStripMenuItem1.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.showPersonLicesneHistoryToolStripMenuItem1.Name = "showPersonLicesneHistoryToolStripMenuItem1";
+            this.showPersonLicesneHistoryToolStripMenuItem1.Size = new System.Drawing.Size(386, 54);
+            this.showPersonLicesneHistoryToolStripMenuItem1.Text = "Show Person License History";
+            this.showPersonLicesneHistoryToolStripMenuItem1.Click += new System.EventHandler(this.showPersonLicesneHistoryToolStripMenuItem1_Click);
             // 
             // label1
             // 
@@ -392,5 +413,7 @@
         private System.Windows.Forms.ToolStripMenuItem streetTestToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem showLicenseToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem issueDrivingLicenseFirstTimeToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
+        private System.Windows.Forms.ToolStripMenuItem showPersonLicesneHistoryToolStripMenuItem1;
     }
 }
