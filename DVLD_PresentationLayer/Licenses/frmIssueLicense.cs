@@ -91,7 +91,6 @@ namespace DVLD_PresentationLayer.Licenses {
             _PraperLicenseInfo();
 
             if (_License.Save()) {
-                OnLicenseIssued();
 
                 _LocalDrivingLicenseApplication.ApplicationStatus = clsApplication.enAppStatus.Completed;
                 _LocalDrivingLicenseApplication.LastStatusDate = DateTime.Now;
@@ -100,6 +99,8 @@ namespace DVLD_PresentationLayer.Licenses {
                     MessageBox.Show("Updating Application status has been failed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
+
+                OnLicenseIssued();
 
                 MessageBox.Show($"License has been issued successfully with license ID = {_License.LicenseID}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();

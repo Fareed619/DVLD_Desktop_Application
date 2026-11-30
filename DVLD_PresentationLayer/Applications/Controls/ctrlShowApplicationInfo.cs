@@ -1,6 +1,7 @@
 ﻿using DVLD_BusinessLogicLayer;
 using DVLD_PresentationLayer.Controls;
 using DVLD_PresentationLayer.Forms;
+using DVLD_PresentationLayer.Licenses;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -116,7 +117,8 @@ namespace DVLD_PresentationLayer.Applications.Controls {
         }
 
         private void linklblShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) {
-            //TODO
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(_LocalDrivingLicenseApplicationID);
+            frm.ShowDialog();
         }
     }
 }

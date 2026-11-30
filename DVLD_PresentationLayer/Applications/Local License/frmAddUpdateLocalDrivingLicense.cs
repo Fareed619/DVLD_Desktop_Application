@@ -191,8 +191,13 @@ namespace DVLD_PresentationLayer.Applications.Local_License {
 
             if (_CheckIfPersonHasActiveApplication()) return;
 
-            // TODO
+
             // check if user already has issued license
+            if (clsLicense.DoesPersonHaveActiveLicense(_PersonID, _LocalDrivingLicenseApplication.LicenseClassID)) {
+                MessageBox.Show("Person already has an active license with this class, you can add another license class", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
 
 
             //  - Add Local application

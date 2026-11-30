@@ -1,6 +1,7 @@
 ﻿using DVLD_SharedDTO;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -261,6 +262,50 @@ namespace DVLD_DataAccessLayer {
             }
 
             return License;
+        }
+
+        static public bool DoesPersonHaveActiveLicense(int PersonID, int LicenseClassID) {
+            bool isFound = false;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT Fount = 1
+                            FROM Licenses
+                            INNER JOIN Applications
+	                            ON Licenses.ApplicationID = Applications.ApplicationID
+
+                            WHERE Applications.ApplicantPersonID = @PersonID AND LicenseClass = @LicenseClassID; ";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@PersonID", PersonID);
+            Command.Parameters.AddWithValue("@LicenseClassID", LicenseClassID);
+
+            try {
+                Connection.Open();
+
+                object res = Command.ExecuteScalar();
+
+                if(res != null) {
+                    isFound = true;
+                }
+                else {
+                    isFound = false;
+
+                }
+
+            }
+            catch (Exception Ex) {
+
+                isFound = false;
+
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return isFound;
         }
 
         static public int AddNewLicense(clsLicenseDTO License) {

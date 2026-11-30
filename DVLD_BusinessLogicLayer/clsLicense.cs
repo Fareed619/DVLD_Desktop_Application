@@ -158,6 +158,10 @@ namespace DVLD_BusinessLogicLayer {
             }
         }
 
+        static public bool DoesPersonHaveActiveLicense(int PersonID, int LicenseClass) {
+            return clsLicenseData.DoesPersonHaveActiveLicense(PersonID, LicenseClass);
+        }
+
 
         static public bool Delete(int licenseID) {
 
