@@ -269,7 +269,7 @@ namespace DVLD_DataAccessLayer {
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = @"INSERT INTO Licenses(ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate, Notes, PaidFees, IsActive, IssueReason CreatedByUserID)
+            string query = @"INSERT INTO Licenses(ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate, Notes, PaidFees, IsActive, IssueReason, CreatedByUserID)
                              VALUES(@ApplicationID, @DriverID, @LicenseClassID, @IssueDate, @ExpirationDate, @Notes, @PaidFees, @IsActive, @IssueReason, @CreatedByUserID);
                              SELECT SCOPE_IDENTITY();";
 
