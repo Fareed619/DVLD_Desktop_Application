@@ -96,6 +96,14 @@ namespace DVLD_PresentationLayer.People.Controls {
 
             FindPerson();
         }
+        public void LoadPersonInfo(string NationalNo) {
+
+            cbFilterBy.SelectedItem = "National No.";
+            txtFilterValue.Text = NationalNo;
+            gbFilter.Enabled = false;
+
+            FindPerson();
+        }
 
         public void ResetPersonInfo() {
 

@@ -43,7 +43,7 @@
             this.gbFilter.Controls.Add(this.txtFilterValue);
             this.gbFilter.Controls.Add(this.label1);
             this.gbFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.gbFilter.Location = new System.Drawing.Point(28, 42);
+            this.gbFilter.Location = new System.Drawing.Point(28, 13);
             this.gbFilter.Name = "gbFilter";
             this.gbFilter.Size = new System.Drawing.Size(1013, 85);
             this.gbFilter.TabIndex = 1;
@@ -108,9 +108,9 @@
             // 
             this.groupBox1.Controls.Add(this.ctrlPersonInformation1);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(28, 162);
+            this.groupBox1.Location = new System.Drawing.Point(28, 108);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(1013, 322);
+            this.groupBox1.Size = new System.Drawing.Size(1013, 265);
             this.groupBox1.TabIndex = 2;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Person Info";
@@ -120,7 +120,7 @@
             this.ctrlPersonInformation1.AutoSize = true;
             this.ctrlPersonInformation1.Location = new System.Drawing.Point(6, 21);
             this.ctrlPersonInformation1.Name = "ctrlPersonInformation1";
-            this.ctrlPersonInformation1.Size = new System.Drawing.Size(1001, 290);
+            this.ctrlPersonInformation1.Size = new System.Drawing.Size(1001, 228);
             this.ctrlPersonInformation1.TabIndex = 0;
             // 
             // ctrlPersonCardWithFilter
@@ -130,7 +130,7 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.gbFilter);
             this.Name = "ctrlPersonCardWithFilter";
-            this.Size = new System.Drawing.Size(1062, 509);
+            this.Size = new System.Drawing.Size(1062, 383);
             this.Load += new System.EventHandler(this.ctrlPersonCardWithFilter_Load);
             this.gbFilter.ResumeLayout(false);
             this.gbFilter.PerformLayout();
