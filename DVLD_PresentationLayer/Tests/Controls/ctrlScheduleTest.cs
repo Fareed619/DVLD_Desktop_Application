@@ -14,15 +14,15 @@ namespace DVLD_PresentationLayer.Applications.Controls {
     public partial class ctrlScheduleTest : UserControl {
 
         public event Action TestAppointmentSaved;
-
         private void OnTestAppointmentSaved() {
             TestAppointmentSaved?.Invoke();
         }
 
+
+
         private clsTestAppointment _TestAppointment;
 
         private clsApplication _RetakeApplication = null;
-
 
         public bool RetakeApplicationEnabled {
             get {
@@ -32,6 +32,11 @@ namespace DVLD_PresentationLayer.Applications.Controls {
                 gbRetakeTestInfo.Enabled = value;
             }
         }
+
+
+
+
+
 
         public ctrlScheduleTest() {
 
@@ -45,7 +50,7 @@ namespace DVLD_PresentationLayer.Applications.Controls {
 
 
         // AddNew Test Appointment
-        public void LoadInfoIntoCtrl(int LocalDrivingLicenseApplicationID, clsTestAppointment.enTestType TestTypeID) {
+        public void LoadInfoIntoCtrl(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID) {
 
             clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseID(LocalDrivingLicenseApplicationID);
             if (LocalDrivingLicenseApplication == null) {
@@ -133,7 +138,7 @@ namespace DVLD_PresentationLayer.Applications.Controls {
 
 
         }
-
+        
         private void _SetDefaultValues() {
             lblMain.Text = "???";
             lblLDLAppID.Text = "???";
@@ -145,7 +150,7 @@ namespace DVLD_PresentationLayer.Applications.Controls {
 
         }
 
-        private void _SetNewTestAppointmentValues(clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication, clsTestAppointment.enTestType TestTypeID) {
+        private void _SetNewTestAppointmentValues(clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication, clsTestType.enTestType TestTypeID) {
 
             _TestAppointment.LocalDrivingLicenseApplication = LocalDrivingLicenseApplication;
             _TestAppointment.LocalDrivingLicenseApplicationID = LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID;
@@ -158,20 +163,20 @@ namespace DVLD_PresentationLayer.Applications.Controls {
 
         }
 
-        private void _SetAppropriateImageAndTitle(clsTestAppointment.enTestType TestTypeID) {
+        private void _SetAppropriateImageAndTitle(clsTestType.enTestType TestTypeID) {
 
             switch (TestTypeID) {
-                case clsTestAppointment.enTestType.VisionTest:
+                case clsTestType.enTestType.VisionTest:
                     picBMain.Image = Properties.Resources.Vision_512;
                     gbSechduleTest.Text = "Vision Test";
                     break;
 
-                case clsTestAppointment.enTestType.WrittenTest:
+                case clsTestType.enTestType.WrittenTest:
                     picBMain.Image = Properties.Resources.Written_Test_512;
                     gbSechduleTest.Text = "Written Test";
                     break;
 
-                case clsTestAppointment.enTestType.StreetTest:
+                case clsTestType.enTestType.StreetTest:
                     picBMain.Image = Properties.Resources.Street_Test_32;
                     gbSechduleTest.Text = "Street Test";
                     break;

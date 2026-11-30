@@ -50,6 +50,7 @@
             this.ctrlScheduleTest1.Dock = System.Windows.Forms.DockStyle.Top;
             this.ctrlScheduleTest1.Location = new System.Drawing.Point(0, 0);
             this.ctrlScheduleTest1.Name = "ctrlScheduleTest1";
+            this.ctrlScheduleTest1.RetakeApplicationEnabled = true;
             this.ctrlScheduleTest1.Size = new System.Drawing.Size(628, 728);
             this.ctrlScheduleTest1.TabIndex = 62;
             // 

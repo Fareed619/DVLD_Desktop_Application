@@ -324,19 +324,19 @@ namespace DVLD_PresentationLayer.Applications.Local_License {
         }
 
         private void visionTestToolStripMenuItem_Click(object sender, EventArgs e) {
-            frmTestAppointments frm = new frmTestAppointments(clsTestAppointment.enTestType.VisionTest, (int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
+            frmTestAppointments frm = new frmTestAppointments(clsTestType.enTestType.VisionTest, (int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
             frm.DataChanged += _OnDataUpdated;
             frm.ShowDialog();
         }
 
         private void writtenTestToolStripMenuItem_Click(object sender, EventArgs e) {
-            frmTestAppointments frm = new frmTestAppointments(clsTestAppointment.enTestType.WrittenTest, (int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
+            frmTestAppointments frm = new frmTestAppointments(clsTestType.enTestType.WrittenTest, (int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
             frm.DataChanged += _OnDataUpdated;
             frm.ShowDialog();
         }
 
         private void streetTestToolStripMenuItem_Click(object sender, EventArgs e) {
-            frmTestAppointments frm = new frmTestAppointments(clsTestAppointment.enTestType.StreetTest, (int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
+            frmTestAppointments frm = new frmTestAppointments(clsTestType.enTestType.StreetTest, (int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
             frm.DataChanged += _OnDataUpdated;
             frm.ShowDialog();
         }

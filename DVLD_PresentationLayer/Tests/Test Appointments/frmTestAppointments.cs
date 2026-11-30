@@ -17,7 +17,7 @@ namespace DVLD_PresentationLayer.Tests.Test_Appointments {
             DataChanged?.Invoke();
         }
 
-        private clsTestAppointment.enTestType _TestType = clsTestAppointment.enTestType.VisionTest;
+        private clsTestType.enTestType _TestType = clsTestType.enTestType.VisionTest;
         private int _LocalDrivingLicenseApplicationID = -1;
         private int _RecordsCount {
             get {
@@ -26,7 +26,7 @@ namespace DVLD_PresentationLayer.Tests.Test_Appointments {
         }
 
 
-        public frmTestAppointments(clsTestAppointment.enTestType testType, int localDrivingLicenseApplicationID) {
+        public frmTestAppointments(clsTestType.enTestType testType, int localDrivingLicenseApplicationID) {
             InitializeComponent();
 
             _TestType = testType;
@@ -46,18 +46,18 @@ namespace DVLD_PresentationLayer.Tests.Test_Appointments {
 
             switch (_TestType) {
 
-                case clsTestAppointment.enTestType.VisionTest:
+                case clsTestType.enTestType.VisionTest:
                     lblMain.Text = "Vision Test Appointment";
                     picBMain.Image = Properties.Resources.Vision_512;
 
                     break;
 
-                case clsTestAppointment.enTestType.WrittenTest:
+                case clsTestType.enTestType.WrittenTest:
                     lblMain.Text = "Written Test Appointment";
                     picBMain.Image = Properties.Resources.Written_Test_512;
                     break;
 
-                case clsTestAppointment.enTestType.StreetTest:
+                case clsTestType.enTestType.StreetTest:
                     lblMain.Text = "Street Test Appointment";
                     picBMain.Image = Properties.Resources.Street_Test_32;
                     break;
@@ -75,7 +75,7 @@ namespace DVLD_PresentationLayer.Tests.Test_Appointments {
         }
         private void _LoadTestAppointmentsIntoDGV() {
 
-            dgvTestAppointment.DataSource = clsTestAppointment.ListTestAppointments(this._LocalDrivingLicenseApplicationID, _TestType);
+            dgvTestAppointment.DataSource = clsTestAppointment.ListTestAppointmentsPerTestType(this._LocalDrivingLicenseApplicationID, _TestType);
         }
         private void _SetDGVSettings() {
 

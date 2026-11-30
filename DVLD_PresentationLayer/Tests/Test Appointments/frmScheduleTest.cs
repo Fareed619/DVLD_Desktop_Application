@@ -22,13 +22,13 @@ namespace DVLD_PresentationLayer.Tests.Test_Appointments {
         enum enMode { AddNew = 1, Update = 2}
 
         enMode _Mode = enMode.AddNew;
-        clsTestAppointment.enTestType _TestTypeID;
+        clsTestType.enTestType _TestTypeID;
         private int _LocalDrivingLicenseApplicationID = -1;
         private int _TestAppointmentID = -1;
 
 
         // AddNew Test Appointment
-        public frmScheduleTest(clsTestAppointment.enTestType testTypeID, int localDrivingLicenseApplicationID) {
+        public frmScheduleTest(clsTestType.enTestType testTypeID, int localDrivingLicenseApplicationID) {
             InitializeComponent();
             _TestTypeID = testTypeID;
             _LocalDrivingLicenseApplicationID = localDrivingLicenseApplicationID;

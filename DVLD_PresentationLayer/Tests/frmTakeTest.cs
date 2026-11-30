@@ -62,20 +62,20 @@ namespace DVLD_PresentationLayer.Tests {
             _SetAppropriateImageAndTitle(_TestAppointment.TestTypeID);
         }
 
-        private void _SetAppropriateImageAndTitle(clsTestAppointment.enTestType TestTypeID) {
+        private void _SetAppropriateImageAndTitle(clsTestType.enTestType TestTypeID) {
 
             switch (TestTypeID) {
-                case clsTestAppointment.enTestType.VisionTest:
+                case clsTestType.enTestType.VisionTest:
                     picBMain.Image = Properties.Resources.Vision_512;
                     gbTestInfo.Text = "Vision Test";
                     break;
 
-                case clsTestAppointment.enTestType.WrittenTest:
+                case clsTestType.enTestType.WrittenTest:
                     picBMain.Image = Properties.Resources.Written_Test_512;
                     gbTestInfo.Text = "Written Test";
                     break;
 
-                case clsTestAppointment.enTestType.StreetTest:
+                case clsTestType.enTestType.StreetTest:
                     picBMain.Image = Properties.Resources.Street_Test_32;
                     gbTestInfo.Text = "Street Test";
                     break;

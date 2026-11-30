@@ -382,7 +382,6 @@ namespace DVLD_DataAccessLayer {
 
             return (rowAffacted > 0);
         }
-   
 
         static public int GetTestID(int TestAppointmentID) {
 
