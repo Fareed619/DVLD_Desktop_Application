@@ -16,7 +16,7 @@ namespace DVLD_BusinessLogicLayer {
 
               testAppointmentID: DTO.TestAppointmentID,
               appointmentDate: DTO.AppointmentDate,
-              testTypeID: (enTestType)DTO.TestTypeID,
+              testTypeID: (clsTestType.enTestType)DTO.TestTypeID,
               localDrivingLicenseApplicationID: DTO.LocalDrivingLicenseApplicationID,
               fees: DTO.PaidFees,
               createdByUser: DTO.CreatedByUserID,
@@ -26,7 +26,6 @@ namespace DVLD_BusinessLogicLayer {
 
 
         }
-
         static private clsTestAppointmentDTO _MapTestAppointmentToDTO(clsTestAppointment TestAppointment) {
 
             return new clsTestAppointmentDTO(
@@ -44,20 +43,28 @@ namespace DVLD_BusinessLogicLayer {
 
         }
 
+
+
+
+
+
         enum enMode { AddNew = 1, Update = 2}
         enMode _Mode = enMode.AddNew;
-
-        public enum enTestType { VisionTest = 1, WrittenTest = 2, StreetTest = 3 };
 
         // Properties
         public int TestAppointmentID { get; set; }
         public DateTime AppointmentDate { get; set; }
-        public enTestType TestTypeID { get; set; }
+        public clsTestType.enTestType TestTypeID { get; set; }
         public int LocalDrivingLicenseApplicationID { get; set; }
         public float PaidFees { get; set; }
         public int CreatedByUserID { get; set; }
         public bool IsLocked { get; set; }
         public int RetakeTestApplicationID { get; set; }
+        public int TestID { 
+            get {
+                return this._GetTestID();
+            }
+        }
 
         // Composition
         public clsTestType TestType;
@@ -70,7 +77,7 @@ namespace DVLD_BusinessLogicLayer {
         public clsTestAppointment() {
             this.TestAppointmentID = -1;
             this.AppointmentDate = DateTime.Now;
-            this.TestTypeID = enTestType.VisionTest;
+            this.TestTypeID = clsTestType.enTestType.VisionTest;
             this.LocalDrivingLicenseApplicationID = -1;
             this.PaidFees = 0;
             this.CreatedByUserID = -1;
@@ -81,7 +88,7 @@ namespace DVLD_BusinessLogicLayer {
         }
 
         // Update Constructor
-        private clsTestAppointment(int testAppointmentID, DateTime appointmentDate, enTestType testTypeID, int localDrivingLicenseApplicationID, float fees, int createdByUser, bool isLocked, int retakeTestApplicationID = -1) {
+        private clsTestAppointment(int testAppointmentID, DateTime appointmentDate, clsTestType.enTestType testTypeID, int localDrivingLicenseApplicationID, float fees, int createdByUser, bool isLocked, int retakeTestApplicationID = -1) {
             this.TestAppointmentID = testAppointmentID;
             this.AppointmentDate = appointmentDate;
             this.TestTypeID = testTypeID;
@@ -91,7 +98,7 @@ namespace DVLD_BusinessLogicLayer {
             this.IsLocked = isLocked;
             this.RetakeTestApplicationID = retakeTestApplicationID;
 
-            this.TestType = clsTestType.Find((clsTestType.enTestType)this.TestTypeID);
+            this.TestType = clsTestType.Find(this.TestTypeID);
             this.LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseID(this.LocalDrivingLicenseApplicationID);
             this.CreatedByUser = clsUser.Find(this.CreatedByUserID);
             this.RetakeTestApplication = clsApplication.Find(this.RetakeTestApplicationID);
@@ -101,9 +108,9 @@ namespace DVLD_BusinessLogicLayer {
         }
 
 
-        static public DataTable ListTestAppointments(int localDrivingLicenseApplicationID, enTestType TestTypeID) {
+        static public DataTable ListTestAppointmentsPerTestType(int localDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID) {
 
-            return clsTestAppointmentsData.ListTestAppointments(localDrivingLicenseApplicationID, (int)TestTypeID);
+            return clsTestAppointmentsData.ListTestAppointmentsPerTestType(localDrivingLicenseApplicationID, (int)TestTypeID);
         }
 
         static public clsTestAppointment Find(int testAppointmentID) {
@@ -111,6 +118,19 @@ namespace DVLD_BusinessLogicLayer {
             clsTestAppointmentDTO DTO = clsTestAppointmentsData.Find(testAppointmentID);
 
             if(DTO != null) {
+
+                return _MapDTOToTestAppointment(DTO);
+            }
+            else {
+                return null;
+            }
+        }
+
+        static public clsTestAppointment GetLastTestAppointment(int localDrivingLicenseApplicationID, int testTypeID) {
+
+            clsTestAppointmentDTO DTO = clsTestAppointmentsData.FindLastAppointment(localDrivingLicenseApplicationID, testTypeID);
+
+            if (DTO != null) {
 
                 return _MapDTOToTestAppointment(DTO);
             }
@@ -132,27 +152,34 @@ namespace DVLD_BusinessLogicLayer {
             }
         }
 
-        static public bool IsTestCompleted(int localDrivingLicenseApplicationID, clsTestAppointment.enTestType testTypeID) {
+
+
+        static public bool IsTestCompleted(int localDrivingLicenseApplicationID, clsTestType.enTestType testTypeID) {
             return clsTestAppointmentsData.IsTestCompleted(localDrivingLicenseApplicationID, (int)testTypeID);
         }
 
         static public bool IsVisionTestCompleted(int localDrivingLicenseApplicationID) {
 
-            return clsTestAppointmentsData.IsTestCompleted(localDrivingLicenseApplicationID, (int)enTestType.VisionTest);
+            return clsTestAppointmentsData.IsTestCompleted(localDrivingLicenseApplicationID, (int)clsTestType.enTestType.VisionTest);
         }
+
         static public bool IsWrittenTestCompleted(int localDrivingLicenseApplicationID) {
 
-            return clsTestAppointmentsData.IsTestCompleted(localDrivingLicenseApplicationID, (int)enTestType.WrittenTest);
+            return clsTestAppointmentsData.IsTestCompleted(localDrivingLicenseApplicationID, (int)clsTestType.enTestType.WrittenTest);
         }
+
         static public bool IsStreetTestCompleted(int localDrivingLicenseApplicationID) {
 
-            return clsTestAppointmentsData.IsTestCompleted(localDrivingLicenseApplicationID, (int)enTestType.StreetTest);
+            return clsTestAppointmentsData.IsTestCompleted(localDrivingLicenseApplicationID, (int)clsTestType.enTestType.StreetTest);
         }
+
 
         static public bool SetAppointmentLocked(int testAppointment) {
 
             return clsTestAppointmentsData.SetAppointmentLocked(testAppointment);
         }
+
+
 
         private bool _AddNewTestAppointment() {
 
@@ -172,7 +199,6 @@ namespace DVLD_BusinessLogicLayer {
             return clsTestAppointmentsData.Update(this.TestAppointmentID, this.AppointmentDate);
         }
 
-
         public bool Save() {
 
             switch (this._Mode) {
@@ -187,5 +213,9 @@ namespace DVLD_BusinessLogicLayer {
             }
         }
 
+        private int _GetTestID() {
+
+            return clsTestAppointmentsData.GetTestID(this.TestAppointmentID);
+        }
     }
 }

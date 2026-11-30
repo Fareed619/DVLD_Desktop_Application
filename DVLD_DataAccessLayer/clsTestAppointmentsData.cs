@@ -1,12 +1,7 @@
 ﻿using DVLD_SharedDTO;
 using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Runtime.Remoting.Messaging;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DVLD_DataAccessLayer {
     static public class clsTestAppointmentsData {
@@ -20,7 +15,6 @@ namespace DVLD_DataAccessLayer {
                 : reader.GetInt32(colOrdinal);
             
         }
-
         static private clsTestAppointmentDTO _MapDataReaderToTestAppointmentDTO(SqlDataReader reader) {
 
             return new clsTestAppointmentDTO(
@@ -36,7 +30,12 @@ namespace DVLD_DataAccessLayer {
             );
         }
 
-        static public DataTable ListTestAppointments(int LocalDrivingLicenseApplicationID, int TestTypeID) {
+
+
+
+
+
+        static public DataTable ListTestAppointmentsPerTestType(int LocalDrivingLicenseApplicationID, int TestTypeID) {
 
             DataTable TestAppointments = new DataTable();
 
@@ -46,7 +45,8 @@ namespace DVLD_DataAccessLayer {
                             TestAppointmentID, AppointmentDate, PaidFees, IsLocked
                             FROM TestAppointments
                             WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID
-                            AND TestTypeID = @TestTypeID; ";
+                            AND TestTypeID = @TestTypeID
+                            ORDER BY TestAppointmentID DESC ; ";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
@@ -89,6 +89,50 @@ namespace DVLD_DataAccessLayer {
             SqlCommand Command = new SqlCommand(query, Connection);
 
             Command.Parameters.AddWithValue("@TestAppointmentID", TestAppointmentID);
+
+            try {
+                Connection.Open();
+
+                SqlDataReader reader = Command.ExecuteReader();
+
+                if (reader.Read()) {
+                    TestAppointment = _MapDataReaderToTestAppointmentDTO(reader);
+
+                }
+                else {
+                    TestAppointment = null;
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex) {
+                //throw new Exception("Error in clsManagePeopleData.Find: " + ex.Message);
+                TestAppointment = null;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return TestAppointment;
+        }
+
+        static public clsTestAppointmentDTO FindLastAppointment(int LocalDrivingLicenseApplicationID, int TestTypeID) {
+
+            clsTestAppointmentDTO TestAppointment = null;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT TOP 1 *
+                             FROM TestAppointments 
+                             WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID AND TestTypeID = @TestTypeID
+                             ORDER BY TestAppointmentID DESC; ";
+    
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
+            Command.Parameters.AddWithValue("@TestTypeID", TestTypeID);
+
 
             try {
                 Connection.Open();
@@ -195,7 +239,6 @@ namespace DVLD_DataAccessLayer {
 
             return (Count > 0);
         }
-
 
         static public bool SetAppointmentLocked(int TestAppointmentID) {
 
@@ -340,6 +383,45 @@ namespace DVLD_DataAccessLayer {
             return (rowAffacted > 0);
         }
    
+
+        static public int GetTestID(int TestAppointmentID) {
+
+            int TestID = -1;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT TestID
+                            FROM Tests 
+                            WHERE TestAppointmentID = @TestAppointmentID;";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@TestAppointmentID", TestAppointmentID);
+
+            try {
+                Connection.Open();
+
+                object res = Command.ExecuteScalar();
+
+                if(res != null && int.TryParse(res.ToString(), out int ID)) {
+
+                    TestID = ID;
+                }
+                else {
+                    TestID = -1;
+                }
+            }
+            catch (Exception ex) {
+                //throw new Exception("Error in clsManagePeopleData.Find: " + ex.Message);
+                TestID = -1;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return TestID;
+        }
 
     
     }
