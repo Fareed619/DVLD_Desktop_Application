@@ -346,6 +346,8 @@ namespace DVLD_PresentationLayer.Applications.Controls {
             lblRAppID.Text = _RetakeApplication.ApplicationID.ToString();
 
             _TestAppointment.RetakeTestApplicationID = _RetakeApplication.ApplicationID;
+            lblMain.Text = "Schedule Retake Test";
+            lblMain.Location = new Point(40, lblMain.Location.Y);
 
         }
 
