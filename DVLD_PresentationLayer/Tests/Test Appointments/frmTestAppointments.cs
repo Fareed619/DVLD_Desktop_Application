@@ -137,7 +137,7 @@ namespace DVLD_PresentationLayer.Tests.Test_Appointments {
         private void btnAddAppointment_Click(object sender, EventArgs e) {
 
             // Check if this user has already an active appointment
-            if (clsTestAppointment.DoesLocalApplicationHaveActiveAppointment(_LocalDrivingLicenseApplicationID) != null) {
+            if (clsTestAppointment.DoesLocalApplicationHaveActiveAppointment(_LocalDrivingLicenseApplicationID, _TestType) != null) {
                 MessageBox.Show($"This Person already has an active {_TestType.ToString()}  Appointment", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;  
             }
@@ -157,8 +157,7 @@ namespace DVLD_PresentationLayer.Tests.Test_Appointments {
 
         private void updateTestAppointmentToolStripMenuItem_Click(object sender, EventArgs e) {
             int testAppointmentID = (int)dgvTestAppointment.CurrentRow.Cells["TestAppointmentID"].Value;
-
-            frmScheduleTest frm = new frmScheduleTest(testAppointmentID);
+            frmScheduleTest frm = new frmScheduleTest(_TestType, _LocalDrivingLicenseApplicationID, testAppointmentID);
             frm.TestAppointmentSaved += _OnTestAppointmentScheduled;
             frm.ShowDialog();
 

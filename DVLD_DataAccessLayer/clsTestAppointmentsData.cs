@@ -161,17 +161,18 @@ namespace DVLD_DataAccessLayer {
             return TestAppointment;
         }
 
-        static public clsTestAppointmentDTO DoesLocalAppHaveActiveAppointment(int LocalDrivingLicenseApplicationID) {
+        static public clsTestAppointmentDTO DoesLocalAppHaveActiveAppointment(int LocalDrivingLicenseApplicationID, int TestTypeID) {
 
             clsTestAppointmentDTO TestAppointment = null;
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = "SELECT * FROM TestAppointments WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID AND IsLocked = 0;";
+            string query = "SELECT * FROM TestAppointments WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID AND IsLocked = 0 AND TestTypeID = @TestTypeID;";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
             Command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
+            Command.Parameters.AddWithValue("@TestTypeID", TestTypeID);
 
             try {
                 Connection.Open();

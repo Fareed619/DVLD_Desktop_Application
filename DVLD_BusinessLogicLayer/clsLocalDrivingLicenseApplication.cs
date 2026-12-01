@@ -150,6 +150,12 @@ namespace DVLD_BusinessLogicLayer {
         }
 
 
+        public bool DoesLocalApplicationAttendTestType(clsTestType.enTestType testType) {
+
+            return (clsTest.TrialsCount(this.LocalDrivingLicenseApplicationID, (int)testType) > 0);
+        }
+
+
 
     }
 }

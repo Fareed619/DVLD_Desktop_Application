@@ -19,45 +19,28 @@ namespace DVLD_PresentationLayer.Tests.Test_Appointments {
            
         }
 
-        enum enMode { AddNew = 1, Update = 2}
 
-        enMode _Mode = enMode.AddNew;
+
         clsTestType.enTestType _TestTypeID;
         private int _LocalDrivingLicenseApplicationID = -1;
         private int _TestAppointmentID = -1;
 
 
-        // AddNew Test Appointment
-        public frmScheduleTest(clsTestType.enTestType testTypeID, int localDrivingLicenseApplicationID) {
+
+        public frmScheduleTest(clsTestType.enTestType testTypeID, int localDrivingLicenseApplicationID, int testAppointmentID = -1) {
             InitializeComponent();
             _TestTypeID = testTypeID;
             _LocalDrivingLicenseApplicationID = localDrivingLicenseApplicationID;
-            _Mode = enMode.AddNew;
-        }
-
-        // Update Test Appointment
-        public frmScheduleTest(int testAppointmentID) {
-            InitializeComponent();
             _TestAppointmentID = testAppointmentID;
-            _Mode = enMode.Update;
         }
-
-
 
         private void frmScheduleTest_Load(object sender, EventArgs e) {
 
-            if(_Mode == enMode.AddNew) {
-                ctrlScheduleTest1.LoadInfoIntoCtrl(_LocalDrivingLicenseApplicationID, _TestTypeID);
-
-            }
-            else {
-                ctrlScheduleTest1.LoadInfoIntoCtrl(_TestAppointmentID);
-            }
-
+            ctrlScheduleTest1.TestTypeID = _TestTypeID;
+            ctrlScheduleTest1.LoadInfo(_LocalDrivingLicenseApplicationID, _TestAppointmentID);
             ctrlScheduleTest1.TestAppointmentSaved += OnTestAppointmentSaved;
                 
         }
-
 
 
         public void OnTestAppointmentSaved() {

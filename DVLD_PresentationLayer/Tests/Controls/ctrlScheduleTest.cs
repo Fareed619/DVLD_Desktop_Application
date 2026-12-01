@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static DVLD_BusinessLogicLayer.clsTestType;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace DVLD_PresentationLayer.Applications.Controls {
@@ -18,24 +19,58 @@ namespace DVLD_PresentationLayer.Applications.Controls {
             TestAppointmentSaved?.Invoke();
         }
 
+        enum enMode { AddNew = 1, Update = 2 }
+        enMode _Mode = enMode.AddNew;
 
 
+        enum enCreationMode { FirstTime = 1, Retake = 2}
+        enCreationMode _CreationMode = enCreationMode.FirstTime;
+
+
+
+
+        private int _TestAppointmentID = -1;
         private clsTestAppointment _TestAppointment;
 
-        private clsApplication _RetakeApplication = null;
 
-        public bool RetakeApplicationEnabled {
+        private int _LocalDrivingLicenseApplicationID = -1;
+        private clsLocalDrivingLicenseApplication _LocalDrivingLicenseApplication;
+
+
+
+        private clsTestType.enTestType _TestTypeID = clsTestType.enTestType.VisionTest;
+
+        public clsTestType.enTestType TestTypeID {
             get {
-               return gbRetakeTestInfo.Enabled;
+                return _TestTypeID;
             }
             set {
-                gbRetakeTestInfo.Enabled = value;
+                _TestTypeID = value;
+
+                switch (_TestTypeID) {
+                    case clsTestType.enTestType.VisionTest:
+                        picBMain.Image = Properties.Resources.Vision_512;
+                        gbSechduleTest.Text = "Vision Test";
+                        break;
+
+                    case clsTestType.enTestType.WrittenTest:
+                        picBMain.Image = Properties.Resources.Written_Test_512;
+                        gbSechduleTest.Text = "Written Test";
+                        break;
+
+                    case clsTestType.enTestType.StreetTest:
+                        picBMain.Image = Properties.Resources.Street_Test_32;
+                        gbSechduleTest.Text = "Street Test";
+                        break;
+
+                    default:
+                        picBMain.Image = Properties.Resources.Vision_512;
+                        gbSechduleTest.Text = "Vision Test";
+                        break;
+                }
+
             }
         }
-
-
-
-
 
 
         public ctrlScheduleTest() {
@@ -44,92 +79,187 @@ namespace DVLD_PresentationLayer.Applications.Controls {
         }
 
         private void ctrlScheduleTest_Load(object sender, EventArgs e) {
-            dateTimePicker1.MinDate = DateTime.Now;
+            _SetDefaultValues();
+        }
+
+
+        public void LoadInfo(int LocalDrivingLicenseApplicationID, int TestAppointmentID = -1) {
+
+            // Decide The Mode
+            this._Mode = (TestAppointmentID == -1 ? this._Mode = enMode.AddNew : this._Mode = enMode.Update);
+
+            _TestAppointmentID = TestAppointmentID;
+            _LocalDrivingLicenseApplicationID = LocalDrivingLicenseApplicationID;
+            _LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseID(LocalDrivingLicenseApplicationID);
+
+
+            if (_LocalDrivingLicenseApplication == null) {
+                MessageBox.Show("Local Driving Licesnse is missing", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                _SetDefaultValues();
+                btnSave.Enabled = false;
+                return;
+            }
+
+
+            // Decide the creation Mode
+            if (_LocalDrivingLicenseApplication.DoesLocalApplicationAttendTestType(_TestTypeID)) {
+                _CreationMode = enCreationMode.Retake;
+            }
+            else {
+                _CreationMode = enCreationMode.FirstTime;
+            }
+
+
+
+            if (this._Mode == enMode.AddNew) {
+
+                _TestAppointment = new clsTestAppointment();
+                _SetNewTestAppointmentValues();
+                _FillControlsFromTestAppointmentInfo();
+
+                if(_CreationMode == enCreationMode.Retake) {
+                    _HandleRetakeApplication();
+                }
+                else {
+                    gbRetakeTestInfo.Enabled = false;
+                }
+
+
+            }
+            else {
+
+                _TestAppointment = clsTestAppointment.Find(_TestAppointmentID);
+
+                if (_TestAppointment == null) {
+                    MessageBox.Show("Test Appointment is missing", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    _SetDefaultValues();
+                    return;
+                }
+                _FillControlsFromTestAppointmentInfo();
+
+                if(DateTime.Compare(DateTime.Now, _TestAppointment.AppointmentDate)  < 0) {
+                    dateTimePicker1.MinDate = DateTime.Now;
+                }
+                else {
+                    dateTimePicker1.MinDate = _TestAppointment.AppointmentDate;
+                }
+
+
+                if (_TestAppointment.RetakeTestApplicationID != -1) { // There is an application linked with it
+
+                    gbRetakeTestInfo.Enabled = true;
+
+                    lblRAppFees.Text = _TestAppointment.RetakeTestApplication.PaidFees.ToString();
+                    lblRTotalFees.Text = (_TestAppointment.RetakeTestApplication.PaidFees + _TestAppointment.PaidFees).ToString();
+                    lblRAppID.Text = _TestAppointment.RetakeTestApplication.ApplicationID.ToString();
+
+                }
+                else {
+                    gbRetakeTestInfo.Enabled = false;
+                }
+            }
+
+
+
+            if (!_HandleActiveTestAppointmentConstraint())
+                return;
+
+            if (!_HandleAppointmentLockedConstraint())
+                return;
+
+            if (!_HandlePrviousTestConstraint())
+                return;
 
         }
 
 
-        // AddNew Test Appointment
-        public void LoadInfoIntoCtrl(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID) {
+        private bool _HandleActiveTestAppointmentConstraint() {
 
-            clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseID(LocalDrivingLicenseApplicationID);
-            if (LocalDrivingLicenseApplication == null) {
-                MessageBox.Show("Local Driving Licesnse ID is missing", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                _SetDefaultValues();
-                return;
-            };
+            // Check if this user has already an active appointment
+            if (clsTestAppointment.DoesLocalApplicationHaveActiveAppointment(_LocalDrivingLicenseApplicationID, _TestTypeID) != null) {
+
+                lblUserMessage.Text = "Person Already have an active appointment for this test";
+                btnSave.Enabled = false;
+                dateTimePicker1.Enabled = false;
+                return false;
+            }
+   
+            return true;
             
-
-            _TestAppointment = new clsTestAppointment();
-            _SetNewTestAppointmentValues(LocalDrivingLicenseApplication, TestTypeID);
-            _FillControlsFromTestAppointmentInfo();
-
-
-
-            byte Trials = clsTest.TrialsCount(_TestAppointment.LocalDrivingLicenseApplicationID, (int)_TestAppointment.TestTypeID);
-            lblTrial.Text = Trials.ToString();
-
-
-            if (Trials > 0) {
-                gbRetakeTestInfo.Enabled = true;
-                _RetakeApplication = new clsApplication();
-                _PraperRetakeApplicationInfo();
-
-                lblRAppFees.Text = _RetakeApplication.PaidFees.ToString();
-                lblRTotalFees.Text = (_RetakeApplication.PaidFees + _TestAppointment.PaidFees).ToString();
-
-            }
-            else {
-                gbRetakeTestInfo.Enabled = false;
-            }
-
         }
 
+        private bool _HandleAppointmentLockedConstraint() {
 
-        // Update Test Appointment
-        public void LoadInfoIntoCtrl(int TestAppointmentID) {
-
-            clsTestAppointment TestAppointment = clsTestAppointment.Find(TestAppointmentID);
-
-            if (TestAppointment == null) {
-                MessageBox.Show("Test Appointment is missing", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                _SetDefaultValues();
-                return;
-            }
-
-            _TestAppointment = TestAppointment;
-            _FillControlsFromTestAppointmentInfo();
-
-
-            byte Trials = clsTest.TrialsCount(_TestAppointment.LocalDrivingLicenseApplicationID, (int)_TestAppointment.TestTypeID);
-            lblTrial.Text = Trials.ToString();
-
-
-
-            if (_TestAppointment.RetakeTestApplicationID != -1) { // There is an application linked with it
-
-                gbRetakeTestInfo.Enabled = true;
-                _RetakeApplication = _TestAppointment.RetakeTestApplication;
-
-                lblRAppFees.Text = _RetakeApplication.PaidFees.ToString();
-                lblRTotalFees.Text = (_RetakeApplication.PaidFees + _TestAppointment.PaidFees).ToString();
+            if (_TestAppointment.IsLocked) {
+                lblUserMessage.Visible = true;
+                lblUserMessage.Text = "Person already sat for the test, appointment loacked.";
+                dateTimePicker1.Enabled = false;
+                btnSave.Enabled = false;
+                return false;
 
             }
-            else {
-                gbRetakeTestInfo.Enabled = false;
+            else
+                lblUserMessage.Visible = false;
+
+            return true;
+        }
+
+        private bool _HandlePrviousTestConstraint() {
+            switch (TestTypeID) {
+                case clsTestType.enTestType.VisionTest:
+                    //in this case no required prvious test to pass.
+                    lblUserMessage.Visible = false;
+
+                    return true;
+
+                case clsTestType.enTestType.WrittenTest:
+                    //Written Test, you cannot sechdule it before person passes the vision test.
+                    //we check if pass visiontest 1.
+                    if (!clsTestAppointment.IsTestCompleted(_LocalDrivingLicenseApplicationID, clsTestType.enTestType.VisionTest)) {
+                        lblUserMessage.Text = "Cannot Sechule, Vision Test should be passed first";
+                        lblUserMessage.Visible = true;
+                        btnSave.Enabled = false;
+                        dateTimePicker1.Enabled = false;
+                        return false;
+                    }
+                    else {
+                        lblUserMessage.Visible = false;
+                        btnSave.Enabled = true;
+                        dateTimePicker1.Enabled = true;
+                    }
+
+
+                    return true;
+
+                case clsTestType.enTestType.StreetTest:
+
+                    //Street Test, you cannot sechdule it before person passes the written test.
+                    //we check if pass Written 2.
+                    if (!clsTestAppointment.IsTestCompleted( _LocalDrivingLicenseApplicationID, clsTestType.enTestType.WrittenTest)) {
+                        lblUserMessage.Text = "Cannot Sechule, Written Test should be passed first";
+                        lblUserMessage.Visible = true;
+                        btnSave.Enabled = false;
+                        dateTimePicker1.Enabled = false;
+                        return false;
+                    }
+                    else {
+                        lblUserMessage.Visible = false;
+                        btnSave.Enabled = true;
+                        dateTimePicker1.Enabled = true;
+                    }
+
+
+                    return true;
+
             }
+            return true;
 
         }
-               
-
-
 
 
         private void _FillControlsFromTestAppointmentInfo() {
 
-            _SetAppropriateImageAndTitle(_TestAppointment.TestTypeID);
-
-            lblMain.Text = _TestAppointment.TestType.TestTypeTitle;
+            lblMain.Text = _TestAppointment.TestTypeID.ToString();
             lblLDLAppID.Text = _TestAppointment.LocalDrivingLicenseApplicationID.ToString();
             lblLClass.Text = _TestAppointment.LocalDrivingLicenseApplication.LicenseClass.ClassName;
             lblName.Text = _TestAppointment.LocalDrivingLicenseApplication.Applicant.FullName;
@@ -138,7 +268,7 @@ namespace DVLD_PresentationLayer.Applications.Controls {
 
 
         }
-        
+      
         private void _SetDefaultValues() {
             lblMain.Text = "???";
             lblLDLAppID.Text = "???";
@@ -147,19 +277,23 @@ namespace DVLD_PresentationLayer.Applications.Controls {
             lblFees.Text = "???";
             dateTimePicker1.Value = DateTime.Now;
             gbRetakeTestInfo.Enabled = false;
+            lblUserMessage.Visible = false;
 
         }
 
-        private void _SetNewTestAppointmentValues(clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication, clsTestType.enTestType TestTypeID) {
+        private void _SetNewTestAppointmentValues() {
 
-            _TestAppointment.LocalDrivingLicenseApplication = LocalDrivingLicenseApplication;
-            _TestAppointment.LocalDrivingLicenseApplicationID = LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID;
-            _TestAppointment.TestTypeID = TestTypeID;
-            _TestAppointment.TestType = clsTestType.Find((clsTestType.enTestType)TestTypeID);
+            _TestAppointment.LocalDrivingLicenseApplication = _LocalDrivingLicenseApplication;
+            _TestAppointment.LocalDrivingLicenseApplicationID = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID;
+            _TestAppointment.TestTypeID = _TestTypeID;
+            _TestAppointment.TestType = clsTestType.Find((clsTestType.enTestType)_TestTypeID);
             _TestAppointment.PaidFees = _TestAppointment.TestType.TestTypeFees;
             _TestAppointment.CreatedByUserID = clsGlobal.CurrentUser.User.UserID;
             _TestAppointment.AppointmentDate = DateTime.Now;
             _TestAppointment.IsLocked = false;
+
+            byte Trials = clsTest.TrialsCount(_TestAppointment.LocalDrivingLicenseApplicationID, (int)_TestAppointment.TestTypeID);
+            lblTrial.Text = Trials.ToString();
 
         }
 
@@ -183,35 +317,42 @@ namespace DVLD_PresentationLayer.Applications.Controls {
             }
         }
 
-        private void _PraperRetakeApplicationInfo() {
+        private void _HandleRetakeApplication() {
+
+            gbRetakeTestInfo.Enabled = true;
+
+            clsApplication _RetakeApplication = new clsApplication();
+
             _RetakeApplication.ApplicationTypeID = clsApplication.enApplicationType.RetakeTest;
             _RetakeApplication.ApplicationDate = DateTime.Now;
             _RetakeApplication.ApplicationStatus = clsApplication.enAppStatus.Completed;
-            _RetakeApplication.ApplicantPersonID = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseID(_TestAppointment.LocalDrivingLicenseApplicationID).ApplicantPersonID;
+            _RetakeApplication.ApplicantPersonID = _LocalDrivingLicenseApplication.ApplicantPersonID;
 
             _RetakeApplication.LastStatusDate = DateTime.Now;
             _RetakeApplication.CreatedByUserID = _TestAppointment.CreatedByUserID;
             _RetakeApplication.PaidFees = clsApplicationType.Find((int)_RetakeApplication.ApplicationTypeID).ApplicationTypeFees;
 
+
+          
+
+
+            if (!_RetakeApplication.SaveApplication()) {
+                MessageBox.Show("Retake Application Failed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            lblRAppFees.Text = _RetakeApplication.PaidFees.ToString();
+            lblRTotalFees.Text = (_RetakeApplication.PaidFees + _TestAppointment.PaidFees).ToString();
+            lblRAppID.Text = _RetakeApplication.ApplicationID.ToString();
+
+            _TestAppointment.RetakeTestApplicationID = _RetakeApplication.ApplicationID;
+
         }
 
         private void btnSave_Click(object sender, EventArgs e) {
-           
-
-            if(_RetakeApplication != null) {
-
-                if (!_RetakeApplication.SaveApplication()) {
-                    MessageBox.Show("Retake Application Failed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                lblRAppID.Text = _RetakeApplication.ApplicationID.ToString();
-                _TestAppointment.RetakeTestApplicationID = _RetakeApplication.ApplicationID;
-            }
 
             _TestAppointment.AppointmentDate = dateTimePicker1.Value;
           
-
             if (_TestAppointment.Save()) {
                 OnTestAppointmentSaved();
                 MessageBox.Show("Test Appointment Saved Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -222,5 +363,7 @@ namespace DVLD_PresentationLayer.Applications.Controls {
             }
 
         }
+
+      
     }
 }

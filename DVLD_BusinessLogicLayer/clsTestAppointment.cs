@@ -139,9 +139,9 @@ namespace DVLD_BusinessLogicLayer {
             }
         }
 
-        static public clsTestAppointment DoesLocalApplicationHaveActiveAppointment(int localDrivingLicenseApplicationID) {
+        static public clsTestAppointment DoesLocalApplicationHaveActiveAppointment(int localDrivingLicenseApplicationID, clsTestType.enTestType testTypeID) {
 
-            clsTestAppointmentDTO DTO = clsTestAppointmentsData.DoesLocalAppHaveActiveAppointment(localDrivingLicenseApplicationID);
+            clsTestAppointmentDTO DTO = clsTestAppointmentsData.DoesLocalAppHaveActiveAppointment(localDrivingLicenseApplicationID, (int)testTypeID);
 
             if (DTO != null) {
 
