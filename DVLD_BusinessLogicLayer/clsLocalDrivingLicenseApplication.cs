@@ -1,6 +1,7 @@
 ﻿using DVLD_DataAccessLayer;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -156,6 +157,61 @@ namespace DVLD_BusinessLogicLayer {
         }
 
 
+        public bool PassedAllTests() {
+
+            return (clsTest.PassedTestsCount(this.LocalDrivingLicenseApplicationID) == 3);
+        }
+
+        public bool DoesPersonHaveActiveLicenseWithSameLicenseClass() {
+
+            return clsLicense.DoesPersonHaveActiveLicense(this.ApplicantPersonID, this.LicenseClassID);
+        }
+
+
+        public int IssueLicenseForFirstTime(string Notes) {
+
+            // 1 - Handle Driver case
+            clsDriver Driver = clsDriver.FindByPersonID(this.ApplicantPersonID);
+
+            if (Driver == null) {
+
+                Driver = new clsDriver();
+
+                Driver.PersonID = this.ApplicantPersonID;
+                Driver.CreatedByUserID = this.CreatedByUserID;
+                Driver.CreatedDate = DateTime.Now;
+
+                if (!Driver.Save()) {
+                    return -1;
+                }
+
+            }
+
+            // 2 - Handle License Case
+            clsLicense License = new clsLicense();
+
+            License.ApplicationID = this.ApplicationID;
+            License.LicenseClassID = this.LicenseClassID;
+            License.DriverID = Driver.DriverID;
+            License.CreatedByUserID = this.CreatedByUserID;
+            License.IssueDate = DateTime.Now;
+            License.ExpirationDate = License.IssueDate.AddYears(this.LicenseClass.DefaultValidityLength);
+            License.IssueReason = clsLicense.enIssueReason.FirstTime;
+            License.Notes = Notes;
+            License.IsActive = true;
+            License.PaidFees = this.LicenseClass.ClassFees;
+
+
+            if (License.Save()) {
+
+                this.SetComplete();
+                return License.LicenseID;
+            }
+            else {
+                return -1;
+            }
+
+        }
 
     }
 }

@@ -243,13 +243,14 @@ namespace DVLD_DataAccessLayer {
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
             string query = @"UPDATE Applications
-                             SET  ApplicationStatus = @ApplicationStatus
+                             SET  ApplicationStatus = @ApplicationStatus, LastStatusDate = @LastStatusDate
                              WHERE ApplicationID = @ApplicationID; ";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
             Command.Parameters.AddWithValue("@ApplicationStatus", Status);
             Command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+            Command.Parameters.AddWithValue("@LastStatusDate", DateTime.Now);
 
 
             try {

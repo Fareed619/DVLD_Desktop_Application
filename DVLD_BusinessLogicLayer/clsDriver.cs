@@ -64,17 +64,17 @@ namespace DVLD_BusinessLogicLayer {
             
         }
 
-        static public clsDriver FindByPersonID(int DirverID) {
-            int personID = -1, createdByUserID = -1;
+        static public clsDriver FindByPersonID(int PersonID) {
+            int DriverID = -1, createdByUserID = -1;
             DateTime createdDate = DateTime.Now;
 
-            bool isFound = clsDriverData.FindByDriverID(DirverID, ref personID, ref createdByUserID, ref createdDate);
+            bool isFound = clsDriverData.FindByPersonID(PersonID, ref DriverID, ref createdByUserID, ref createdDate);
 
             if (!isFound) {
                 return null;
             }
             else {
-                return new clsDriver(DirverID, personID, createdByUserID, createdDate);
+                return new clsDriver(DriverID, PersonID, createdByUserID, createdDate);
             }
 
         }

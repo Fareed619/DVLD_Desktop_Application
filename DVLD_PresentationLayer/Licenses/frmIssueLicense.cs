@@ -22,9 +22,6 @@ namespace DVLD_PresentationLayer.Licenses {
         private clsLocalDrivingLicenseApplication _LocalDrivingLicenseApplication;
 
 
-        private clsLicense _License;
-        private clsDriver _Driver;
-
 
 
         public frmIssueLicense(int localDrivingLicenseApplicationID) {
@@ -42,81 +39,38 @@ namespace DVLD_PresentationLayer.Licenses {
 
             _LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseID(_LocalDrivingLicenseApplicationID);
 
-            _License = new clsLicense();
-
-        }
-
-
-        private void _PraperLicenseInfo() {
-
-            _License.ApplicationID = _LocalDrivingLicenseApplication.ApplicationID;
-            _License.LicenseClassID = _LocalDrivingLicenseApplication.LicenseClassID;
-            _License.DriverID = _Driver.DriverID;
-            _License.CreatedByUserID = clsGlobal.CurrentUser.User.UserID;
-            _License.IssueDate = DateTime.Now;
-            _License.ExpirationDate = _License.IssueDate.AddYears(_LocalDrivingLicenseApplication.LicenseClass.DefaultValidityLength);
-            _License.IssueReason = clsLicense.enIssueReason.FirstTime;
-            _License.Notes = txtNotes.Text;
-            _License.IsActive = true;
-            _License.PaidFees = _LocalDrivingLicenseApplication.LicenseClass.ClassFees;
-
-
-        }
-
-        private bool _HandelPersonAsADriverInSystem() {
-            // Check if the person is already a driver in the system
-
-            clsDriver ExistingDriver = clsDriver.FindByPersonID(_LocalDrivingLicenseApplication.ApplicantPersonID);
-
-            if(ExistingDriver != null) {
-                _Driver = ExistingDriver;
-                return true;
+            // Check if he passed all tests
+            if (!_LocalDrivingLicenseApplication.PassedAllTests()) {
+                MessageBox.Show("Tests are not passed yet", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
             }
 
-
-            _Driver = new clsDriver();
-
-            _Driver.PersonID = _LocalDrivingLicenseApplication.ApplicantPersonID;
-            _Driver.CreatedByUserID = clsGlobal.CurrentUser.User.UserID;
-            _Driver.CreatedDate = DateTime.Now;
-
-            if (_Driver.Save()) {
-                return true;
-            }
-            else {
-                MessageBox.Show("Adding Driver has been Failed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
+            //check if he has an active license with the same license class
+            if (_LocalDrivingLicenseApplication.DoesPersonHaveActiveLicenseWithSameLicenseClass()) {
+                MessageBox.Show($"{_LocalDrivingLicenseApplication.Applicant.FullName} has already an active license, choose another license class", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
             }
         }
-
-
-
+ 
         private void btnClose_Click(object sender, EventArgs e) {
             this.Close();
         }
 
         private void btnIssue_Click(object sender, EventArgs e) {
 
-            if (!_HandelPersonAsADriverInSystem()) return;
-            _PraperLicenseInfo();
+            int LicenseID = _LocalDrivingLicenseApplication.IssueLicenseForFirstTime(txtNotes.Text.Trim());
 
-            if (_License.Save()) {
-
-                _LocalDrivingLicenseApplication.ApplicationStatus = clsApplication.enAppStatus.Completed;
-                _LocalDrivingLicenseApplication.LastStatusDate = DateTime.Now;
-
-                if (!_LocalDrivingLicenseApplication.SaveApplication()) {
-                    MessageBox.Show("Updating Application status has been failed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
+            if (LicenseID != -1) {
 
                 OnLicenseIssued();
 
-                MessageBox.Show($"License has been issued successfully with license ID = {_License.LicenseID}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"License has been issued successfully with license ID = {LicenseID}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
             }
-            else {
-
+            else { 
+           
                 MessageBox.Show("Issue Licesne has been failed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
