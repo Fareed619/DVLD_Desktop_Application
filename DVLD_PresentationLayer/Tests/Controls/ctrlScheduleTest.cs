@@ -125,6 +125,10 @@ namespace DVLD_PresentationLayer.Applications.Controls {
                 }
 
 
+
+                if (!_HandleActiveTestAppointmentConstraint())
+                    return;
+
             }
             else {
 
@@ -161,9 +165,7 @@ namespace DVLD_PresentationLayer.Applications.Controls {
 
 
 
-            if (!_HandleActiveTestAppointmentConstraint())
-                return;
-
+           
             if (!_HandleAppointmentLockedConstraint())
                 return;
 
