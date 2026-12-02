@@ -63,7 +63,17 @@ namespace DVLD_PresentationLayer.Licenses {
 
         }
 
-        private bool _AddPersonAsADriverInSystem() {
+        private bool _HandelPersonAsADriverInSystem() {
+            // Check if the person is already a driver in the system
+
+            clsDriver ExistingDriver = clsDriver.FindByPersonID(_LocalDrivingLicenseApplication.ApplicantPersonID);
+
+            if(ExistingDriver != null) {
+                _Driver = ExistingDriver;
+                return true;
+            }
+
+
             _Driver = new clsDriver();
 
             _Driver.PersonID = _LocalDrivingLicenseApplication.ApplicantPersonID;
@@ -87,7 +97,7 @@ namespace DVLD_PresentationLayer.Licenses {
 
         private void btnIssue_Click(object sender, EventArgs e) {
 
-            if (!_AddPersonAsADriverInSystem()) return;
+            if (!_HandelPersonAsADriverInSystem()) return;
             _PraperLicenseInfo();
 
             if (_License.Save()) {
