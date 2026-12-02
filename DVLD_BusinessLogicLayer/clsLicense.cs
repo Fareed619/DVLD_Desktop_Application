@@ -112,7 +112,7 @@ namespace DVLD_BusinessLogicLayer {
 
             this.Application = clsApplication.Find(this.ApplicationID);
             this.LicenseClass = clsLicenseClass.Find(this.LicenseClassID);
-            this.Driver = clsDriver.Find(this.DriverID);
+            this.Driver = clsDriver.FindByDriverID(this.DriverID);
             this.CreatedByUser = clsUser.Find(this.CreatedByUserID);
 
             this._Mode = enMode.Update;

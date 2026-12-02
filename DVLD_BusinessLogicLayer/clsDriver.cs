@@ -49,11 +49,11 @@ namespace DVLD_BusinessLogicLayer {
             return clsDriverData.DoesDriverExist(driverID);
         }
 
-        static public clsDriver Find(int DirverID) {
+        static public clsDriver FindByDriverID(int DirverID) {
             int personID = -1, createdByUserID = -1;
             DateTime createdDate = DateTime.Now;
 
-            bool isFound = clsDriverData.Find(DirverID, ref personID, ref createdByUserID, ref createdDate);
+            bool isFound = clsDriverData.FindByDriverID(DirverID, ref personID, ref createdByUserID, ref createdDate);
 
             if (!isFound) {
                 return null;
@@ -62,6 +62,21 @@ namespace DVLD_BusinessLogicLayer {
                 return new clsDriver(DirverID, personID, createdByUserID, createdDate);
             }
             
+        }
+
+        static public clsDriver FindByPersonID(int DirverID) {
+            int personID = -1, createdByUserID = -1;
+            DateTime createdDate = DateTime.Now;
+
+            bool isFound = clsDriverData.FindByDriverID(DirverID, ref personID, ref createdByUserID, ref createdDate);
+
+            if (!isFound) {
+                return null;
+            }
+            else {
+                return new clsDriver(DirverID, personID, createdByUserID, createdDate);
+            }
+
         }
 
         static public DataTable ListDrivers() {

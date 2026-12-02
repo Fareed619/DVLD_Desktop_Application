@@ -18,7 +18,20 @@ namespace DVLD_DataAccessLayer {
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = "SELECT * FROM Drivers;";
+            string query = @"SELECT     
+                                D.DriverID,
+                                P.PersonID,    
+                                P.NationalNo,
+                                FullName = P.FirstName + ' ' + P.SecondName + ' ' + ISNULL(P.ThirdName, '') + ' ' + P.LastName,
+                                D.CreatedDate,
+                                ActiveLicenses = (
+                                    SELECT COUNT(*)
+                                    FROM Licenses AS L
+                                    WHERE L.DriverID = D.DriverID AND IsActive = 1
+                                )
+                             FROM Drivers AS D
+                             INNER JOIN People AS P
+                                ON D.PersonID = P.PersonID ;";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
@@ -46,7 +59,53 @@ namespace DVLD_DataAccessLayer {
             return Drivers;
         }
 
-        static public bool Find(int DriverID, ref int PersonID, ref int CreatedByUserID,ref DateTime CreatedDate) {
+        static public bool FindByPersonID(int PersonID, ref int DriverID, ref int CreatedByUserID,ref DateTime CreatedDate) {
+
+            bool isFound = false;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = "SELECT * FROM Drivers WHERE PersonID = @PersonID;";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@PersonID", PersonID);
+
+
+
+            try {
+                Connection.Open();
+
+                SqlDataReader reader = Command.ExecuteReader();
+
+                if (reader.Read()) {
+
+                    DriverID = (int)reader["DriverID"];
+                    CreatedByUserID = (int)reader["CreatedByUserID"];
+                    CreatedDate = (DateTime)reader["CreatedDate"];
+
+                    isFound = true;
+
+                }
+                else {
+                    isFound = false;
+                }
+
+                reader.Close();
+            }
+            catch (Exception Ex) {
+                isFound = false;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return isFound;
+
+        }
+
+        static public bool FindByDriverID(int DriverID, ref int PersonID, ref int CreatedByUserID,ref DateTime CreatedDate) {
 
             bool isFound = false;
 
