@@ -16,5 +16,9 @@ namespace DVLD_PresentationLayer
         {
             InitializeComponent();
         }
+
+        private void frmDrivers_Load(object sender, EventArgs e) {
+            ctrlLicenseInfoWithFilter1.LoadLicenseInfo(30);
+        }
     }
 }

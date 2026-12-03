@@ -355,7 +355,11 @@ namespace DVLD_PresentationLayer.Applications.Local_License {
 
         private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e) {
 
-            frmShowLicenseInfo frm = new frmShowLicenseInfo((int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
+
+            clsLocalDrivingLicenseApplication LocalDrivingApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseID((int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
+            
+
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(LocalDrivingApplication.GetActiveLicenseID());
             frm.ShowDialog();
         }
     }

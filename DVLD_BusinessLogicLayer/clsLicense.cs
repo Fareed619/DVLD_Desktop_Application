@@ -68,7 +68,13 @@ namespace DVLD_BusinessLogicLayer {
         public enIssueReason IssueReason { get; set; }
         public string Notes { get; set; }
         public bool IsActive { get; set; }
+        public bool IsDetained { get; set; } = false;
         public float PaidFees { get; set; }
+        public string IssueReasonText {
+            get {
+                return _GetIssueReasonText();
+            }
+        }
 
 
         // Composition
@@ -135,6 +141,10 @@ namespace DVLD_BusinessLogicLayer {
 
         static public DataTable GetAllLocalLicensesForPerson(string NatinoalNo) {
             return clsLicenseData.GetAllLicensesForPerson(NatinoalNo);
+        }
+
+        static public DataTable GetAllLocalLicensesForDriver(int DriverID) {
+            return clsLicenseData.GetAllLicensesForDriver(DriverID);
         }
 
         static public clsLicense Find(int licenseID) {
@@ -204,6 +214,43 @@ namespace DVLD_BusinessLogicLayer {
                     return false;
             }
         }
+
+        public bool IsLicenseExpired() {
+            return (DateTime.Now > this.ExpirationDate);
+        }
+
+        public bool DeactivateLicense() {
+
+            return clsLicenseData.DeactivateLicense(this.LicenseID);
+        }
+
+        private string _GetIssueReasonText() {
+
+            switch (this.IssueReason) {
+                case enIssueReason.FirstTime:
+                    return "First Time";
+
+                case enIssueReason.Renew:
+                    return "ReNew";
+
+                case enIssueReason.ReplacementForDamage:
+                    return "Replacment For Damage";
+
+                case enIssueReason.ReplacementForLost:
+                    return "Replacment For Lost";
+
+                default:
+                    return "First Time";
+            }
+        }
+
+
+        //TODO:
+        // Detain License
+        // Release Detained License
+        // Renew License
+        // Replace
+
 
 
     }

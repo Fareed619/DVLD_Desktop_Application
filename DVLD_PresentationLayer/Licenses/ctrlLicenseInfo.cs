@@ -11,6 +11,12 @@ using System.Windows.Forms;
 
 namespace DVLD_PresentationLayer.Licenses {
     public partial class ctrlLicenseInfo : UserControl {
+
+
+        public clsLicense SelectedLicense = null;
+
+        public int LicenseID = -1;
+
         public ctrlLicenseInfo() {
             InitializeComponent();
         }
@@ -22,69 +28,31 @@ namespace DVLD_PresentationLayer.Licenses {
         public bool LoadLicenseInfoByLicenseID(int LicenseID) {
 
             clsLicense LicenseInfo = clsLicense.Find(LicenseID);
+            this.LicenseID = LicenseID;
 
             if(LicenseInfo == null) {
                 _ResetDefaultValues();
                 MessageBox.Show("License is not found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                SelectedLicense = null;
                 return false;
             }
+
+            SelectedLicense = LicenseInfo;
 
             lblClass.Text = LicenseInfo.LicenseClass.ClassName;
             lblName.Text = LicenseInfo.Application.Applicant.FullName;
             lblLicenseID.Text = LicenseInfo.LicenseID.ToString();
             lblNationalNo.Text = LicenseInfo.Application.Applicant.NationalNo;
-            lblGender.Text = LicenseInfo.Application.Applicant.Gender == 1 ? "Male" : "Female";
+            lblGender.Text = LicenseInfo.Application.Applicant.Gender == 0 ? "Male" : "Female";
             lblIssueDate.Text = LicenseInfo.IssueDate.ToShortDateString();
-            lblIssueReason.Text = LicenseInfo.IssueReason.ToString();
+            lblIssueReason.Text = LicenseInfo.IssueReasonText;
             lblNotes.Text = string.IsNullOrEmpty(LicenseInfo.Notes) ? "No Notes" : LicenseInfo.Notes;
 
             lblIsActive.Text = LicenseInfo.IsActive ? "Yes" : "No";
             lblDateOfBirth.Text = LicenseInfo.Application.Applicant.DateOfBirth.ToShortDateString();
             lblDriverID.Text = LicenseInfo.DriverID.ToString();
             lblExpirationDate.Text = LicenseInfo.ExpirationDate.ToShortDateString();
-            lblIsDetained.Text = "[???]";
-
-            if (string.IsNullOrEmpty(LicenseInfo.Application.Applicant.ImagePath)) {
-                if (LicenseInfo.Application.Applicant.Gender == 1) {
-                    picBPersonPhoto.Image = Properties.Resources.Male_512;
-                }
-                else {
-                    picBPersonPhoto.Image = Properties.Resources.Female_512;
-                }
-            }
-            else {
-                picBPersonPhoto.ImageLocation = LicenseInfo.Application.Applicant.ImagePath;
-            }
-
-
-            return true;
-        }
-
-        public bool LoadLicenseInfoByApplicationID(int ApplicationID) {
-
-            clsLicense LicenseInfo = clsLicense.FindByApplicationID(ApplicationID);
-
-            if(LicenseInfo == null) {
-                _ResetDefaultValues();
-                MessageBox.Show("License is not found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-
-            lblClass.Text = LicenseInfo.LicenseClass.ClassName;
-            lblName.Text = LicenseInfo.Application.Applicant.FullName;
-            lblLicenseID.Text = LicenseInfo.LicenseID.ToString();
-            lblNationalNo.Text = LicenseInfo.Application.Applicant.NationalNo;
-            lblGender.Text = LicenseInfo.Application.Applicant.Gender == 1 ? "Male" : "Female";
-            lblIssueDate.Text = LicenseInfo.IssueDate.ToShortDateString();
-            lblIssueReason.Text = LicenseInfo.IssueReason.ToString();
-            lblNotes.Text = string.IsNullOrEmpty(LicenseInfo.Notes) ? "No Notes" : LicenseInfo.Notes;
-
-
-            lblIsActive.Text = LicenseInfo.IsActive ? "Yes" : "No";
-            lblDateOfBirth.Text = LicenseInfo.Application.Applicant.DateOfBirth.ToShortDateString();
-            lblDriverID.Text = LicenseInfo.DriverID.ToString();
-            lblExpirationDate.Text = LicenseInfo.ExpirationDate.ToShortDateString();
-            lblIsDetained.Text = "[???]";
+            lblIsDetained.Text = LicenseInfo.IsDetained ? "Yes" : "No";
 
             if (string.IsNullOrEmpty(LicenseInfo.Application.Applicant.ImagePath)) {
                 if (LicenseInfo.Application.Applicant.Gender == 1) {
@@ -119,6 +87,7 @@ namespace DVLD_PresentationLayer.Licenses {
             lblIsDetained.Text = "[???]";
 
             picBPersonPhoto.Image = Properties.Resources.Female_512;
+            this.LicenseID = -1;
 
         }
 

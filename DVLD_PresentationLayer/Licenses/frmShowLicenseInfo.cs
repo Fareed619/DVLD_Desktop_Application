@@ -12,11 +12,11 @@ using System.Windows.Forms;
 namespace DVLD_PresentationLayer.Licenses {
     public partial class frmShowLicenseInfo : Form {
 
-        private int _LocalDrivingLicenseApplicationID = -1;
-        public frmShowLicenseInfo(int LocalDrivingLicenseApplicationID) {
+        private int _LicenseID = -1;
+        public frmShowLicenseInfo(int LicenseID) {
             InitializeComponent();
 
-            _LocalDrivingLicenseApplicationID = LocalDrivingLicenseApplicationID;
+            _LicenseID = LicenseID;
         }
 
         private void btnClose_Click(object sender, EventArgs e) {
@@ -24,10 +24,8 @@ namespace DVLD_PresentationLayer.Licenses {
         }
 
         private void frmShowLicenseInfo_Load(object sender, EventArgs e) {
-            clsLocalDrivingLicenseApplication LocalDrivingApplication =  clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseID(_LocalDrivingLicenseApplicationID);
 
-
-            if (!ctrlLicenseInfo1.LoadLicenseInfoByApplicationID(LocalDrivingApplication.ApplicationID)) {
+            if (!ctrlLicenseInfo1.LoadLicenseInfoByLicenseID(_LicenseID)) {
                 this.Close();
                 return;
             }

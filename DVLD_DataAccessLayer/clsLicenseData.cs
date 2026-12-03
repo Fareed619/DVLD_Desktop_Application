@@ -187,6 +187,58 @@ namespace DVLD_DataAccessLayer {
 
             return Licenses;
         }
+        static public DataTable GetAllLicensesForDriver(int DriverID) {
+            DataTable Licenses = new DataTable();
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT
+	                            LicenseID,
+	                            Applications.ApplicationID,
+	                            LicenseClasses.ClassName,
+	                            IssueDate,
+	                            ExpirationDate,
+	                            IsActive
+	
+                            FROM Licenses
+                            INNER JOIN Applications
+	                            ON Licenses.ApplicationID = Applications.ApplicationID
+                            INNER JOIN People
+	                            ON Applications.ApplicantPersonID = People.PersonID
+                            INNER JOIN LicenseClasses
+	                            ON Licenses.LicenseClass = LicenseClasses.LicenseClassID
+
+                            WHERE Licenses.DriverID = @DriverID  ";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@DriverID", DriverID);
+
+            try {
+                Connection.Open();
+
+                SqlDataReader reader = Command.ExecuteReader();
+
+                if (reader.HasRows) {
+                    Licenses.Load(reader);
+                }
+                else {
+                    Licenses = null;
+                }
+
+            }
+            catch (Exception Ex) {
+
+                Licenses = null;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return Licenses;
+        }
+
 
         static public clsLicenseDTO Find(int LicenseID) {
 
@@ -441,6 +493,40 @@ namespace DVLD_DataAccessLayer {
 
 
             return (rowAffacted > 0);
+        }
+
+        static public bool DeactivateLicense(int LicenseID) {
+
+            int rowAffacted = 0;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"UPDATE Licenses
+                             SET IsActive = 0
+                             WHERE LicenseID = @LicenseID; ";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+
+            try {
+                Connection.Open();
+
+                rowAffacted = Command.ExecuteNonQuery();
+
+
+            }
+            catch (Exception ex) {
+                //throw new Exception("Error in clsManagePeopleData.Find: " + ex.Message);
+                rowAffacted = 0;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+
+            return (rowAffacted > 0);
+
         }
 
 

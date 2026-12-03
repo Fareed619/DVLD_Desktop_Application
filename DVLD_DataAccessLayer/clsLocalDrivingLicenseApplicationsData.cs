@@ -2,6 +2,7 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace DVLD_DataAccessLayer {
 
@@ -137,6 +138,54 @@ namespace DVLD_DataAccessLayer {
             }
 
             return isFound;
+        }
+
+        static public int GetLicneseIDByLocalDrivingLicenseApplicationID(int LocalDrivingLicenseApplicationID) {
+           
+
+            int LicenseID = -1;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT L.LicenseID
+                            FROM LocalDrivingLicenseApplications AS LDL
+                            INNER JOIN Licenses AS L
+                                ON LDL.ApplicationID = L.ApplicationID
+                            WHERE LDL.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID AND L.IsActive = 1;";
+
+
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
+
+
+            try {
+                Connection.Open();
+
+                object result = Command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedLicenseID)) {
+
+                    LicenseID = insertedLicenseID;
+                }
+                else {
+                    LicenseID = -1;
+                }
+
+
+            }
+            catch (Exception ex) {
+                //throw new Exception("Error in clsManagePeopleData.Find: " + ex.Message);
+                LicenseID = -1;
+
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return LicenseID;
         }
 
         static public int AddNewLocalDrivingLicenseApplication(int ApplicationID,int LicenseClassID) {

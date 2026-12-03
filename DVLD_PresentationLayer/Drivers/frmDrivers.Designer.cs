@@ -28,12 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
+            this.ctrlLicenseInfoWithFilter1 = new DVLD_PresentationLayer.Licenses.ctrlLicenseInfoWithFilter();
+            this.SuspendLayout();
+            // 
+            // ctrlLicenseInfoWithFilter1
+            // 
+            this.ctrlLicenseInfoWithFilter1.EnabledFilter = true;
+            this.ctrlLicenseInfoWithFilter1.Location = new System.Drawing.Point(12, 12);
+            this.ctrlLicenseInfoWithFilter1.Name = "ctrlLicenseInfoWithFilter1";
+            this.ctrlLicenseInfoWithFilter1.Size = new System.Drawing.Size(1081, 496);
+            this.ctrlLicenseInfoWithFilter1.TabIndex = 0;
+            // 
+            // frmDrivers
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1146, 897);
+            this.Controls.Add(this.ctrlLicenseInfoWithFilter1);
+            this.Name = "frmDrivers";
             this.Text = "frmDrivers";
+            this.Load += new System.EventHandler(this.frmDrivers_Load);
+            this.ResumeLayout(false);
+
         }
 
         #endregion
+
+        private Licenses.ctrlLicenseInfoWithFilter ctrlLicenseInfoWithFilter1;
     }
 }

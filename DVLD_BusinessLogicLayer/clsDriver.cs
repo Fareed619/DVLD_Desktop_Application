@@ -19,8 +19,8 @@ namespace DVLD_BusinessLogicLayer {
         public DateTime CreatedDate { get; set; }
 
         // Composition
-        clsPerson Person;
-        clsUser CreatedByUser;
+        public clsPerson Person;
+        public clsUser CreatedByUser;
 
 
         public clsDriver() {
