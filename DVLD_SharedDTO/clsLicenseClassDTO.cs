@@ -23,7 +23,7 @@ namespace DVLD_SharedDTO {
             this.ClassDescription = classDescription;
             this.MinAllowedAge = minAgeAllowed;
             this.DefaultValidityLength = defaultValidityLength;
-            this.ClassFees = ClassFees;
+            this.ClassFees = classFees;
 
         }
     }
