@@ -97,10 +97,9 @@ namespace DVLD_BusinessLogicLayer {
             
         }
 
-
         public int GetActiveLicenseID() {
 
-            return clsLocalDrivingLicenseApplicationsData.GetLicneseIDByLocalDrivingLicenseApplicationID(this.LocalDrivingLicenseApplicationID);
+            return clsLicense.GetActiveLicenseIDByPersonID(this.ApplicantPersonID, this.LicenseClassID);
         }
 
         public bool DeleteLocalDrivingApplication() {

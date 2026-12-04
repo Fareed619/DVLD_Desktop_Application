@@ -1,5 +1,6 @@
 ﻿using DVLD_PresentationLayer.Applications;
 using DVLD_PresentationLayer.Applications.Local_License;
+using DVLD_PresentationLayer.Licenses;
 using DVLD_PresentationLayer.Login;
 using DVLD_PresentationLayer.Tests;
 using DVLD_PresentationLayer.Users;
@@ -86,6 +87,11 @@ namespace DVLD_PresentationLayer
         private void localLicenseToolStripMenuItem_Click(object sender, EventArgs e) {
             frmAddUpdateLocalDrivingLicense newLocalLicense = new frmAddUpdateLocalDrivingLicense();
             newLocalLicense.ShowDialog();
+        }
+
+        private void renewDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e) {
+            frmRenewDrivingLicense frm = new frmRenewDrivingLicense();
+            frm.ShowDialog();
         }
     }
 }

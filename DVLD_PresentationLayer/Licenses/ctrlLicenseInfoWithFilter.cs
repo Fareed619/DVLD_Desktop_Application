@@ -49,6 +49,7 @@ namespace DVLD_PresentationLayer.Licenses {
 
         private void ctrlLicenseInfoWithFilter_Load(object sender, EventArgs e) {
             gbFilter.Font = new Font("Microsoft Sans Serif", 12, FontStyle.Regular);
+            txtFilterValue.Focus();
 
         }
 
@@ -59,6 +60,12 @@ namespace DVLD_PresentationLayer.Licenses {
             
 
             gbFilter.Enabled = false;
+        }
+
+        public void ResetDefaultValues() {
+            txtFilterValue.Text = "";
+            txtFilterValue.Focus();
+            ctrlLicenseInfo1.ResetDefaultValues();
         }
 
         private bool _HandleLicenseIdFromTextBox() {

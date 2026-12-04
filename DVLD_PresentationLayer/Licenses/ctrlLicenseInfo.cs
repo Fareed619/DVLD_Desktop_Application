@@ -23,6 +23,7 @@ namespace DVLD_PresentationLayer.Licenses {
 
         private void ctrlLicenseInfo_Load(object sender, EventArgs e) {
             groupBox2.Font = new Font("Microsoft Sans Serif", 12, FontStyle.Regular);
+            ResetDefaultValues();
         }
 
         public bool LoadLicenseInfoByLicenseID(int LicenseID) {
@@ -31,7 +32,7 @@ namespace DVLD_PresentationLayer.Licenses {
             this.LicenseID = LicenseID;
 
             if(LicenseInfo == null) {
-                _ResetDefaultValues();
+                ResetDefaultValues();
                 MessageBox.Show("License is not found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 SelectedLicense = null;
                 return false;
@@ -70,7 +71,7 @@ namespace DVLD_PresentationLayer.Licenses {
             return true;
         }
 
-        private void _ResetDefaultValues() {
+        public void ResetDefaultValues() {
             lblClass.Text = "???";
             lblName.Text = "???";
             lblLicenseID.Text = "???";

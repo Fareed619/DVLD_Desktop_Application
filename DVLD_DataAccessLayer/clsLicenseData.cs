@@ -316,49 +316,57 @@ namespace DVLD_DataAccessLayer {
             return License;
         }
 
-        static public bool DoesPersonHaveActiveLicense(int PersonID, int LicenseClassID) {
-            bool isFound = false;
+        static public int GetActiveLicenseIDByPersonID(int PersonID, int LicenseClassID) {
+
+            int ID = -1;
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = @"SELECT Fount = 1
-                            FROM Licenses
-                            INNER JOIN Applications
-	                            ON Licenses.ApplicationID = Applications.ApplicationID
+            string query = @"SELECT 
+	                            L.LicenseID
+                            FROM Licenses AS L
+                            INNER JOIN Applications AS App
+	                            ON L.ApplicationID = App.ApplicationID
+                            WHERE App.ApplicantPersonID = @PersonID AND L.LicenseClass = @LicenseClassID AND L.IsActive = 1;   ";
 
-                            WHERE Applications.ApplicantPersonID = @PersonID AND LicenseClass = @LicenseClassID; ";
+
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
             Command.Parameters.AddWithValue("@PersonID", PersonID);
             Command.Parameters.AddWithValue("@LicenseClassID", LicenseClassID);
 
+
+
             try {
                 Connection.Open();
 
-                object res = Command.ExecuteScalar();
+                object result = Command.ExecuteScalar();
 
-                if(res != null) {
-                    isFound = true;
+                if (result != null && int.TryParse(result.ToString(), out int insertedLicense)) {
+
+                    ID = insertedLicense;
                 }
                 else {
-                    isFound = false;
-
+                    ID = -1;
                 }
 
+
             }
-            catch (Exception Ex) {
-
-                isFound = false;
-
+            catch (Exception ex) {
+                //throw new Exception("Error in clsManagePeopleData.Find: " + ex.Message);
+                ID = -1;
 
             }
             finally {
                 Connection.Close();
             }
 
-            return isFound;
+
+            return ID;
+
         }
+
 
         static public int AddNewLicense(clsLicenseDTO License) {
 
@@ -506,7 +514,7 @@ namespace DVLD_DataAccessLayer {
                              WHERE LicenseID = @LicenseID; ";
 
             SqlCommand Command = new SqlCommand(query, Connection);
-
+            Command.Parameters.AddWithValue("@LicenseID", LicenseID);
 
             try {
                 Connection.Open();
