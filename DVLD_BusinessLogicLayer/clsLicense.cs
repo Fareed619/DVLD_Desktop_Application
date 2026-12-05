@@ -257,9 +257,7 @@ namespace DVLD_BusinessLogicLayer {
         // Release Detained License
         // Renew License
         // Replace
-        public bool RenewLicense(int OldLicenseID, string Notes) {
-
-            clsLicense _OldLicenseInfo = clsLicense.Find(OldLicenseID);
+        public clsLicense RenewLicense(string Notes, int CurrentUserID) {
 
 
             // 1 - Handel Renew application
@@ -270,37 +268,39 @@ namespace DVLD_BusinessLogicLayer {
             RenewApplication.ApplicationStatus = clsApplication.enAppStatus.New;
             RenewApplication.ApplicationDate = DateTime.Now;
             RenewApplication.LastStatusDate = DateTime.Now;
-            RenewApplication.ApplicantPersonID = _OldLicenseInfo.Application.ApplicantPersonID;
-            RenewApplication.CreatedByUserID = _OldLicenseInfo.CreatedByUserID;
+            RenewApplication.ApplicantPersonID = this.Application.ApplicantPersonID;
+            RenewApplication.CreatedByUserID = CurrentUserID;
 
             if (!RenewApplication.SaveApplication()) {
 
-                return false;
+                return null;
             }
 
-            // 2 - Handel New License
+            // 2 - Handle New License
+            clsLicense NewLicense = new clsLicense();
 
-            this.Application = RenewApplication;
-            this.ApplicationID = RenewApplication.ApplicationID;
-            this.DriverID = _OldLicenseInfo.DriverID;
-            this.LicenseClassID = _OldLicenseInfo.LicenseClassID;
-            this.LicenseClass = clsLicenseClass.Find(this.LicenseClassID);
-            this.CreatedByUserID = _OldLicenseInfo.CreatedByUserID;
-            this.IssueDate = DateTime.Now;
-            this.ExpirationDate = this.IssueDate.AddYears(this.LicenseClass.DefaultValidityLength);
-            this.IssueReason = clsLicense.enIssueReason.Renew;
-            this.IsActive = true;
-            this.Notes = Notes;
-            this.PaidFees = this.LicenseClass.ClassFees;
 
-            if (this.Save()) {
+            NewLicense.Application = RenewApplication;
+            NewLicense.ApplicationID = RenewApplication.ApplicationID;
+            NewLicense.DriverID = this.DriverID;
+            NewLicense.LicenseClassID = this.LicenseClassID;
+            NewLicense.LicenseClass = this.LicenseClass;
+            NewLicense.CreatedByUserID = CurrentUserID;
+            NewLicense.IssueDate = DateTime.Now;
+            NewLicense.ExpirationDate = NewLicense.IssueDate.AddYears(this.LicenseClass.DefaultValidityLength);
+            NewLicense.IssueReason = clsLicense.enIssueReason.Renew;
+            NewLicense.IsActive = true;
+            NewLicense.Notes = Notes;
+            NewLicense.PaidFees = this.LicenseClass.ClassFees;
+
+            if (NewLicense.Save()) {
                 // Deactivate old licnese
-                _OldLicenseInfo.DeactivateLicense();
+                this.DeactivateLicense();
 
-                return true;
+                return NewLicense;
             }
             else {
-                return false;
+                return null;
             }
 
         }

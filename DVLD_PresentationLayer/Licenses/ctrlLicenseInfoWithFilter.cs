@@ -35,10 +35,10 @@ namespace DVLD_PresentationLayer.Licenses {
 
         public bool EnabledFilter {
             get {
-                return txtFilterValue.Enabled;
+                return gbFilter.Enabled;
             }
             set {
-                txtFilterValue.Enabled = value;
+                gbFilter.Enabled = value;
             }
         }
 

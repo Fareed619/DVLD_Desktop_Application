@@ -90,10 +90,10 @@
     <Compile Include="Licenses\frmLicenseHistory.Designer.cs">
       <DependentUpon>frmLicenseHistory.cs</DependentUpon>
     </Compile>
-    <Compile Include="Licenses\frmRenewDrivingLicense.cs">
+    <Compile Include="Applications\Renew License\frmRenewDrivingLicense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Licenses\frmRenewDrivingLicense.Designer.cs">
+    <Compile Include="Applications\Renew License\frmRenewDrivingLicense.Designer.cs">
       <DependentUpon>frmRenewDrivingLicense.cs</DependentUpon>
     </Compile>
     <Compile Include="Licenses\frmShowLicenseInfo.cs">
@@ -295,7 +295,7 @@
     <EmbeddedResource Include="Licenses\frmLicenseHistory.resx">
       <DependentUpon>frmLicenseHistory.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Licenses\frmRenewDrivingLicense.resx">
+    <EmbeddedResource Include="Applications\Renew License\frmRenewDrivingLicense.resx">
       <DependentUpon>frmRenewDrivingLicense.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Licenses\frmShowLicenseInfo.resx">

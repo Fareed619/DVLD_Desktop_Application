@@ -143,7 +143,7 @@
             // pictureBox13
             // 
             this.pictureBox13.Image = global::DVLD_PresentationLayer.Properties.Resources.Question_32;
-            this.pictureBox13.Location = new System.Drawing.Point(651, 273);
+            this.pictureBox13.Location = new System.Drawing.Point(650, 220);
             this.pictureBox13.Name = "pictureBox13";
             this.pictureBox13.Size = new System.Drawing.Size(40, 31);
             this.pictureBox13.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -155,7 +155,7 @@
             this.lblIsDetained.AutoSize = true;
             this.lblIsDetained.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblIsDetained.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblIsDetained.Location = new System.Drawing.Point(693, 273);
+            this.lblIsDetained.Location = new System.Drawing.Point(692, 220);
             this.lblIsDetained.Name = "lblIsDetained";
             this.lblIsDetained.Size = new System.Drawing.Size(45, 25);
             this.lblIsDetained.TabIndex = 46;
@@ -165,7 +165,7 @@
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(484, 273);
+            this.label10.Location = new System.Drawing.Point(483, 220);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(123, 22);
             this.label10.TabIndex = 45;
@@ -174,7 +174,7 @@
             // pictureBox12
             // 
             this.pictureBox12.Image = global::DVLD_PresentationLayer.Properties.Resources.Calendar_32;
-            this.pictureBox12.Location = new System.Drawing.Point(651, 236);
+            this.pictureBox12.Location = new System.Drawing.Point(650, 183);
             this.pictureBox12.Name = "pictureBox12";
             this.pictureBox12.Size = new System.Drawing.Size(40, 31);
             this.pictureBox12.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -186,7 +186,7 @@
             this.lblExpirationDate.AutoSize = true;
             this.lblExpirationDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpirationDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblExpirationDate.Location = new System.Drawing.Point(693, 235);
+            this.lblExpirationDate.Location = new System.Drawing.Point(692, 182);
             this.lblExpirationDate.Name = "lblExpirationDate";
             this.lblExpirationDate.Size = new System.Drawing.Size(45, 25);
             this.lblExpirationDate.TabIndex = 43;
@@ -196,7 +196,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(484, 235);
+            this.label4.Location = new System.Drawing.Point(483, 182);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(160, 22);
             this.label4.TabIndex = 42;
@@ -298,7 +298,7 @@
             // pictureBox11
             // 
             this.pictureBox11.Image = global::DVLD_PresentationLayer.Properties.Resources.Number_32;
-            this.pictureBox11.Location = new System.Drawing.Point(651, 195);
+            this.pictureBox11.Location = new System.Drawing.Point(650, 142);
             this.pictureBox11.Name = "pictureBox11";
             this.pictureBox11.Size = new System.Drawing.Size(40, 31);
             this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -310,7 +310,7 @@
             this.lblDriverID.AutoSize = true;
             this.lblDriverID.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDriverID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblDriverID.Location = new System.Drawing.Point(693, 197);
+            this.lblDriverID.Location = new System.Drawing.Point(692, 144);
             this.lblDriverID.Name = "lblDriverID";
             this.lblDriverID.Size = new System.Drawing.Size(45, 25);
             this.lblDriverID.TabIndex = 31;
@@ -320,7 +320,7 @@
             // 
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label19.Location = new System.Drawing.Point(484, 197);
+            this.label19.Location = new System.Drawing.Point(483, 144);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(95, 22);
             this.label19.TabIndex = 30;
@@ -329,7 +329,7 @@
             // pictureBox10
             // 
             this.pictureBox10.Image = global::DVLD_PresentationLayer.Properties.Resources.Calendar_32;
-            this.pictureBox10.Location = new System.Drawing.Point(651, 156);
+            this.pictureBox10.Location = new System.Drawing.Point(650, 103);
             this.pictureBox10.Name = "pictureBox10";
             this.pictureBox10.Size = new System.Drawing.Size(40, 31);
             this.pictureBox10.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -341,7 +341,7 @@
             this.lblDateOfBirth.AutoSize = true;
             this.lblDateOfBirth.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDateOfBirth.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblDateOfBirth.Location = new System.Drawing.Point(693, 159);
+            this.lblDateOfBirth.Location = new System.Drawing.Point(692, 106);
             this.lblDateOfBirth.Name = "lblDateOfBirth";
             this.lblDateOfBirth.Size = new System.Drawing.Size(45, 25);
             this.lblDateOfBirth.TabIndex = 28;
@@ -351,7 +351,7 @@
             // 
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(484, 159);
+            this.label17.Location = new System.Drawing.Point(483, 106);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(139, 22);
             this.label17.TabIndex = 27;
@@ -360,7 +360,7 @@
             // pictureBox9
             // 
             this.pictureBox9.Image = global::DVLD_PresentationLayer.Properties.Resources.Question_32;
-            this.pictureBox9.Location = new System.Drawing.Point(651, 119);
+            this.pictureBox9.Location = new System.Drawing.Point(650, 66);
             this.pictureBox9.Name = "pictureBox9";
             this.pictureBox9.Size = new System.Drawing.Size(40, 31);
             this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -372,7 +372,7 @@
             this.lblIsActive.AutoSize = true;
             this.lblIsActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblIsActive.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblIsActive.Location = new System.Drawing.Point(693, 121);
+            this.lblIsActive.Location = new System.Drawing.Point(692, 68);
             this.lblIsActive.Name = "lblIsActive";
             this.lblIsActive.Size = new System.Drawing.Size(45, 25);
             this.lblIsActive.TabIndex = 25;
@@ -382,7 +382,7 @@
             // 
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(484, 121);
+            this.label15.Location = new System.Drawing.Point(483, 68);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(92, 22);
             this.label15.TabIndex = 24;
@@ -495,7 +495,7 @@
             // 
             this.lblName.AutoSize = true;
             this.lblName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.lblName.ForeColor = System.Drawing.Color.Brown;
             this.lblName.Location = new System.Drawing.Point(231, 71);
             this.lblName.Name = "lblName";
             this.lblName.Size = new System.Drawing.Size(45, 25);

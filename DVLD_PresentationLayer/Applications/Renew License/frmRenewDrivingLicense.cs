@@ -14,7 +14,6 @@ namespace DVLD_PresentationLayer.Licenses {
 
         private int _OldLicenseID = -1;
         private clsLicense _OldLicenseInfo;
-        private clsLicense _NewLicenseInfo;
 
         public frmRenewDrivingLicense() {
             InitializeComponent();
@@ -31,6 +30,7 @@ namespace DVLD_PresentationLayer.Licenses {
            
             btnRenew.Enabled = false;
             lblLinkShowNewLicense.Enabled = false;
+            lblLinkShowLicenseHistory.Enabled = false;
             _OldLicenseID = -1;
 
             lblRLAppID.Text = "???";
@@ -44,7 +44,6 @@ namespace DVLD_PresentationLayer.Licenses {
             lblCreatedByUserID.Text = "???";
             lblTotalFees.Text = "???";
 
-            _NewLicenseInfo = null;
             _OldLicenseInfo = null;
 
             ctrlLicenseInfoWithFilter1.ResetDefaultValues();
@@ -64,7 +63,7 @@ namespace DVLD_PresentationLayer.Licenses {
             }
 
             // Check expiration Date
-            if (DateTime.Compare(_OldLicenseInfo.ExpirationDate, DateTime.Now) > 0) {
+            if (!_OldLicenseInfo.IsLicenseExpired()) {
 
                 MessageBox.Show($"License is not expired yet, it will expire in {_OldLicenseInfo.ExpirationDate.ToShortDateString()}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 _ResetDefaultValues();
@@ -89,46 +88,59 @@ namespace DVLD_PresentationLayer.Licenses {
             }
 
             btnRenew.Enabled = true;
+            lblLinkShowLicenseHistory.Enabled = true;
 
-        }
-
-        private void _LoadNewLicenseInfo() {
-
-            lblRLAppID.Text = _NewLicenseInfo.ApplicationID.ToString();
-            lblApplicationDate.Text = _NewLicenseInfo.Application.ApplicationDate.ToShortDateString();
-            lblIssueDate.Text = _NewLicenseInfo.IssueDate.ToShortDateString();
-            lblExpirationDate.Text = _NewLicenseInfo.ExpirationDate.ToShortDateString();
-            lblApplicationFees.Text = _NewLicenseInfo.Application.PaidFees.ToString();
-            lblLicenseFees.Text = _NewLicenseInfo.PaidFees.ToString();
-            lblRenewedLicenseID.Text = _NewLicenseInfo.LicenseID.ToString();
+            lblIssueDate.Text = DateTime.Now.ToShortDateString();
+            lblExpirationDate.Text = DateTime.Now.AddYears(_OldLicenseInfo.LicenseClass.DefaultValidityLength).ToShortDateString();
+            lblApplicationDate.Text = DateTime.Now.ToShortDateString();
             lblOldLicenseID.Text = _OldLicenseInfo.LicenseID.ToString();
-            lblCreatedByUserID.Text = _NewLicenseInfo.CreatedByUserID.ToString();
-            lblTotalFees.Text =(_NewLicenseInfo.PaidFees + _NewLicenseInfo.Application.PaidFees).ToString();
+            lblCreatedByUserID.Text = clsGlobal.CurrentUser.User.UserID.ToString();
+            lblLicenseFees.Text = _OldLicenseInfo.LicenseClass.ClassFees.ToString();
+            lblApplicationFees.Text = clsApplicationType.Find((int)clsApplication.enApplicationType.RenewDrivingLicense).ApplicationTypeFees.ToString();
+            lblTotalFees.Text = (Convert.ToSingle(lblLicenseFees.Text) + Convert.ToSingle(lblApplicationFees.Text)).ToString();
             txtNotes.Text = _OldLicenseInfo.Notes;
-
-            lblLinkShowNewLicense.Enabled = true;
-            btnRenew.Enabled = false;
         }
+
+
+
 
         private void btnRenew_Click(object sender, EventArgs e) {
 
-            _NewLicenseInfo = new clsLicense();
+            clsLicense NewLicenseInfo = _OldLicenseInfo.RenewLicense(txtNotes.Text.Trim(), clsGlobal.CurrentUser.User.UserID);
 
-            if(_NewLicenseInfo.RenewLicense(_OldLicenseID, txtNotes.Text.Trim())) {
+            if (NewLicenseInfo != null) {
 
-                MessageBox.Show($"License Renewed Successfully with license ID = {_NewLicenseInfo.LicenseID}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"License Renewed Successfully with license ID = {NewLicenseInfo.LicenseID}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else {
                 MessageBox.Show("Renew application has been failed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
+
+            lblLinkShowNewLicense.Enabled = true;
+            btnRenew.Enabled = false;
+            ctrlLicenseInfoWithFilter1.EnabledFilter = false;
+
             // 3 - Fill Controls Info
-            _LoadNewLicenseInfo();
+
+            lblRLAppID.Text = NewLicenseInfo.ApplicationID.ToString();
+            lblRenewedLicenseID.Text = NewLicenseInfo.LicenseID.ToString();
+            
         }
 
         private void btnClose_Click(object sender, EventArgs e) {
             this.Close();
+        }
+
+        private void lblLinkShowNewLicense_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) {
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(Convert.ToInt32(lblRenewedLicenseID.Text));
+            frm.ShowDialog();
+        }
+
+        private void lblLinkShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) {
+            frmLicenseHistory frm = new frmLicenseHistory(_OldLicenseInfo.Driver.Person.NationalNo);
+            frm.ShowDialog();
         }
     }
 }

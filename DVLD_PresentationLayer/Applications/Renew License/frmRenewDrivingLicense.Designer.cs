@@ -512,6 +512,7 @@
             this.lblLinkShowLicenseHistory.TabIndex = 23;
             this.lblLinkShowLicenseHistory.TabStop = true;
             this.lblLinkShowLicenseHistory.Text = "Show License History";
+            this.lblLinkShowLicenseHistory.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lblLinkShowLicenseHistory_LinkClicked);
             // 
             // lblLinkShowNewLicense
             // 
@@ -523,6 +524,7 @@
             this.lblLinkShowNewLicense.TabIndex = 24;
             this.lblLinkShowNewLicense.TabStop = true;
             this.lblLinkShowNewLicense.Text = "Show New License Info";
+            this.lblLinkShowNewLicense.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lblLinkShowNewLicense_LinkClicked);
             // 
             // ctrlLicenseInfoWithFilter1
             // 

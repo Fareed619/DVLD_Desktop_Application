@@ -24,9 +24,9 @@
         /// </summary>
         private void InitializeComponent() {
             this.gbFilter = new System.Windows.Forms.GroupBox();
+            this.btnSearchLicense = new System.Windows.Forms.Button();
             this.txtFilterValue = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.btnSearchLicense = new System.Windows.Forms.Button();
             this.ctrlLicenseInfo1 = new DVLD_PresentationLayer.Licenses.ctrlLicenseInfo();
             this.gbFilter.SuspendLayout();
             this.SuspendLayout();
@@ -40,29 +40,9 @@
             this.gbFilter.Location = new System.Drawing.Point(16, 3);
             this.gbFilter.Name = "gbFilter";
             this.gbFilter.Size = new System.Drawing.Size(1048, 85);
-            this.gbFilter.TabIndex = 2;
+            this.gbFilter.TabIndex = 0;
             this.gbFilter.TabStop = false;
             this.gbFilter.Text = "Filter";
-            // 
-            // txtFilterValue
-            // 
-            this.txtFilterValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFilterValue.Location = new System.Drawing.Point(298, 31);
-            this.txtFilterValue.Name = "txtFilterValue";
-            this.txtFilterValue.Size = new System.Drawing.Size(224, 34);
-            this.txtFilterValue.TabIndex = 1;
-            this.txtFilterValue.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFilterValue_KeyPress);
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(165, 34);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(127, 25);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "License ID: ";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // btnSearchLicense
             // 
@@ -72,16 +52,36 @@
             this.btnSearchLicense.Location = new System.Drawing.Point(565, 23);
             this.btnSearchLicense.Name = "btnSearchLicense";
             this.btnSearchLicense.Size = new System.Drawing.Size(78, 51);
-            this.btnSearchLicense.TabIndex = 5;
+            this.btnSearchLicense.TabIndex = 2;
             this.btnSearchLicense.UseVisualStyleBackColor = true;
             this.btnSearchLicense.Click += new System.EventHandler(this.btnSearchLicense_Click);
+            // 
+            // txtFilterValue
+            // 
+            this.txtFilterValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtFilterValue.Location = new System.Drawing.Point(298, 31);
+            this.txtFilterValue.Name = "txtFilterValue";
+            this.txtFilterValue.Size = new System.Drawing.Size(224, 34);
+            this.txtFilterValue.TabIndex = 0;
+            this.txtFilterValue.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFilterValue_KeyPress);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(165, 34);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(127, 25);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "License ID: ";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // ctrlLicenseInfo1
             // 
             this.ctrlLicenseInfo1.Location = new System.Drawing.Point(-1, 86);
             this.ctrlLicenseInfo1.Name = "ctrlLicenseInfo1";
             this.ctrlLicenseInfo1.Size = new System.Drawing.Size(1081, 392);
-            this.ctrlLicenseInfo1.TabIndex = 0;
+            this.ctrlLicenseInfo1.TabIndex = 1;
             // 
             // ctrlLicenseInfoWithFilter
             // 
