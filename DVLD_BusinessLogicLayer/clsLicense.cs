@@ -265,7 +265,7 @@ namespace DVLD_BusinessLogicLayer {
 
             RenewApplication.ApplicationTypeID = clsApplication.enApplicationType.RenewDrivingLicense;
             RenewApplication.PaidFees = clsApplicationType.Find((int)RenewApplication.ApplicationTypeID).ApplicationTypeFees;
-            RenewApplication.ApplicationStatus = clsApplication.enAppStatus.New;
+            RenewApplication.ApplicationStatus = clsApplication.enAppStatus.Completed;
             RenewApplication.ApplicationDate = DateTime.Now;
             RenewApplication.LastStatusDate = DateTime.Now;
             RenewApplication.ApplicantPersonID = this.Application.ApplicantPersonID;
@@ -305,5 +305,58 @@ namespace DVLD_BusinessLogicLayer {
 
         }
 
+        public clsLicense ReplaceLicense(int CurrentUserID, clsApplication.enApplicationType ApplicationTypeID) {
+
+            // 1 - Create a new replacement application 
+            clsApplication ReplaceApplication = new clsApplication();
+
+            ReplaceApplication.ApplicationTypeID = ApplicationTypeID;
+            ReplaceApplication.PaidFees = clsApplicationType.Find((int)ApplicationTypeID).ApplicationTypeFees;
+            ReplaceApplication.ApplicationStatus = clsApplication.enAppStatus.Completed;
+            ReplaceApplication.ApplicationDate = DateTime.Now;
+            ReplaceApplication.LastStatusDate = DateTime.Now;
+            ReplaceApplication.ApplicantPersonID = this.Application.ApplicantPersonID;
+            ReplaceApplication.CreatedByUserID = CurrentUserID;
+
+            if (!ReplaceApplication.SaveApplication()) {
+
+                return null;
+            }
+
+            // 2 - create a new license for lost or damage
+            clsLicense NewLicense = new clsLicense();
+
+
+            NewLicense.Application = ReplaceApplication;
+            NewLicense.ApplicationID = ReplaceApplication.ApplicationID;
+            NewLicense.DriverID = this.DriverID;
+            NewLicense.LicenseClassID = this.LicenseClassID;
+            NewLicense.LicenseClass = this.LicenseClass;
+            NewLicense.CreatedByUserID = CurrentUserID;
+            NewLicense.IssueDate = this.IssueDate;
+            NewLicense.ExpirationDate = this.ExpirationDate;
+            if(ApplicationTypeID == clsApplication.enApplicationType.ReplaceDamagedDrivingLicense) {
+
+                NewLicense.IssueReason = clsLicense.enIssueReason.ReplacementForDamage;
+            }
+            else {
+                NewLicense.IssueReason = clsLicense.enIssueReason.ReplacementForLost;
+
+            }
+
+            NewLicense.IsActive = true;
+            NewLicense.Notes = this.Notes;
+            NewLicense.PaidFees = this.LicenseClass.ClassFees;
+
+            if (NewLicense.Save()) {
+                // Deactivate old licnese
+                this.DeactivateLicense();
+
+                return NewLicense;
+            }
+            else {
+                return null;
+            }
+        }
     }
 }

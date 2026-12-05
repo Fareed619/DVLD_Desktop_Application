@@ -60,6 +60,12 @@
     <Compile Include="Applications\ApplicationTypes\frmEditApplicationType.Designer.cs">
       <DependentUpon>frmEditApplicationType.cs</DependentUpon>
     </Compile>
+    <Compile Include="Applications\Replacement For Lost or Damaged\frmReplacementForLostOrDamagedLicenseApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\Replacement For Lost or Damaged\frmReplacementForLostOrDamagedLicenseApplication.Designer.cs">
+      <DependentUpon>frmReplacementForLostOrDamagedLicenseApplication.cs</DependentUpon>
+    </Compile>
     <Compile Include="Licenses\ctrlLicenseInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -276,6 +282,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Applications\ApplicationTypes\frmApplicationTypes.resx">
       <DependentUpon>frmApplicationTypes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\Replacement For Lost or Damaged\frmReplacementForLostOrDamagedLicenseApplication.resx">
+      <DependentUpon>frmReplacementForLostOrDamagedLicenseApplication.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Drivers\frmDrivers.resx">
       <DependentUpon>frmDrivers.cs</DependentUpon>

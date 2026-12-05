@@ -531,7 +531,7 @@
             this.ctrlLicenseInfoWithFilter1.EnabledFilter = true;
             this.ctrlLicenseInfoWithFilter1.Location = new System.Drawing.Point(2, 55);
             this.ctrlLicenseInfoWithFilter1.Name = "ctrlLicenseInfoWithFilter1";
-            this.ctrlLicenseInfoWithFilter1.Size = new System.Drawing.Size(1081, 408);
+            this.ctrlLicenseInfoWithFilter1.Size = new System.Drawing.Size(1081, 411);
             this.ctrlLicenseInfoWithFilter1.TabIndex = 17;
             // 
             // frmRenewDrivingLicense

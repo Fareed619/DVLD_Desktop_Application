@@ -37,6 +37,8 @@
             this.localLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.internationalLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.renewDrivingLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.lostOrDamagedDrivingLicenseStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.manageApplicationsToolStripeMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.localDrivingLicenseApplicationsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.internationalLicenseApplicationsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -99,12 +101,15 @@
             // 
             this.drivingLicensToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.newDrivingLicenseToolStripMenuItem,
-            this.renewDrivingLicenseToolStripMenuItem});
+            this.renewDrivingLicenseToolStripMenuItem,
+            this.toolStripSeparator1,
+            this.lostOrDamagedDrivingLicenseStripMenuItem1});
+            this.drivingLicensToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.drivingLicensToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.Driver_License_32;
             this.drivingLicensToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.drivingLicensToolStripMenuItem.Name = "drivingLicensToolStripMenuItem";
             this.drivingLicensToolStripMenuItem.Size = new System.Drawing.Size(430, 70);
-            this.drivingLicensToolStripMenuItem.Text = "Driving Licens Service";
+            this.drivingLicensToolStripMenuItem.Text = "Driving License Service";
             // 
             // newDrivingLicenseToolStripMenuItem
             // 
@@ -115,7 +120,7 @@
             this.newDrivingLicenseToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.New_Driving_License_32;
             this.newDrivingLicenseToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.newDrivingLicenseToolStripMenuItem.Name = "newDrivingLicenseToolStripMenuItem";
-            this.newDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(326, 38);
+            this.newDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(530, 38);
             this.newDrivingLicenseToolStripMenuItem.Text = "New Driving License";
             // 
             // localLicenseToolStripMenuItem
@@ -143,9 +148,24 @@
             this.renewDrivingLicenseToolStripMenuItem.Image = global::DVLD_PresentationLayer.Properties.Resources.Renew_Driving_License_32;
             this.renewDrivingLicenseToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.renewDrivingLicenseToolStripMenuItem.Name = "renewDrivingLicenseToolStripMenuItem";
-            this.renewDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(326, 38);
+            this.renewDrivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(530, 38);
             this.renewDrivingLicenseToolStripMenuItem.Text = "Renew Driving License";
             this.renewDrivingLicenseToolStripMenuItem.Click += new System.EventHandler(this.renewDrivingLicenseToolStripMenuItem_Click);
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(527, 6);
+            // 
+            // lostOrDamagedDrivingLicenseStripMenuItem1
+            // 
+            this.lostOrDamagedDrivingLicenseStripMenuItem1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lostOrDamagedDrivingLicenseStripMenuItem1.Image = global::DVLD_PresentationLayer.Properties.Resources.New_Driving_License_32;
+            this.lostOrDamagedDrivingLicenseStripMenuItem1.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.lostOrDamagedDrivingLicenseStripMenuItem1.Name = "lostOrDamagedDrivingLicenseStripMenuItem1";
+            this.lostOrDamagedDrivingLicenseStripMenuItem1.Size = new System.Drawing.Size(530, 38);
+            this.lostOrDamagedDrivingLicenseStripMenuItem1.Text = "Replacement For a Lost or Damaged License";
+            this.lostOrDamagedDrivingLicenseStripMenuItem1.Click += new System.EventHandler(this.lostOrDamagedDrivingLicenseStripMenuItem1_Click);
             // 
             // manageApplicationsToolStripeMenuItem
             // 
@@ -325,6 +345,8 @@
         private System.Windows.Forms.ToolStripMenuItem localLicenseToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem internationalLicenseToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem renewDrivingLicenseToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem lostOrDamagedDrivingLicenseStripMenuItem1;
     }
 }
 
