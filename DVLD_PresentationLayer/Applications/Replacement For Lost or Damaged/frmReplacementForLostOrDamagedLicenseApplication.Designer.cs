@@ -353,7 +353,7 @@
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Image = global::DVLD_PresentationLayer.Properties.Resources.CloseSmall1;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(679, 696);
+            this.btnClose.Location = new System.Drawing.Point(646, 696);
             this.btnClose.Name = "btnClose";
             this.btnClose.Padding = new System.Windows.Forms.Padding(15, 0, 15, 0);
             this.btnClose.Size = new System.Drawing.Size(135, 43);
@@ -369,10 +369,10 @@
             this.btnReplace.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReplace.Image = global::DVLD_PresentationLayer.Properties.Resources.New_Driving_License_32;
             this.btnReplace.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReplace.Location = new System.Drawing.Point(836, 696);
+            this.btnReplace.Location = new System.Drawing.Point(799, 696);
             this.btnReplace.Name = "btnReplace";
             this.btnReplace.Padding = new System.Windows.Forms.Padding(15, 0, 15, 0);
-            this.btnReplace.Size = new System.Drawing.Size(228, 43);
+            this.btnReplace.Size = new System.Drawing.Size(266, 43);
             this.btnReplace.TabIndex = 25;
             this.btnReplace.Text = "Issue Replacement";
             this.btnReplace.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
