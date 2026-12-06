@@ -26,7 +26,7 @@
             this.gbReplacementFor = new System.Windows.Forms.GroupBox();
             this.rbLostLicense = new System.Windows.Forms.RadioButton();
             this.rbDamagedLicense = new System.Windows.Forms.RadioButton();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.gbApplicationInfoForNewLicense = new System.Windows.Forms.GroupBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.lblApplicationFees = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -52,7 +52,7 @@
             this.btnReplace = new System.Windows.Forms.Button();
             this.ctrlLicenseInfoWithFilter1 = new DVLD_PresentationLayer.Licenses.ctrlLicenseInfoWithFilter();
             this.gbReplacementFor.SuspendLayout();
-            this.groupBox2.SuspendLayout();
+            this.gbApplicationInfoForNewLicense.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
@@ -70,7 +70,7 @@
             this.gbReplacementFor.Size = new System.Drawing.Size(366, 96);
             this.gbReplacementFor.TabIndex = 1;
             this.gbReplacementFor.TabStop = false;
-            this.gbReplacementFor.Text = "groupBox1";
+            this.gbReplacementFor.Text = "Application Type";
             // 
             // rbLostLicense
             // 
@@ -97,32 +97,32 @@
             this.rbDamagedLicense.UseVisualStyleBackColor = true;
             this.rbDamagedLicense.CheckedChanged += new System.EventHandler(this.rbDamagedLicense_CheckedChanged);
             // 
-            // groupBox2
+            // gbApplicationInfoForNewLicense
             // 
-            this.groupBox2.Controls.Add(this.pictureBox2);
-            this.groupBox2.Controls.Add(this.lblApplicationFees);
-            this.groupBox2.Controls.Add(this.label5);
-            this.groupBox2.Controls.Add(this.pictureBox11);
-            this.groupBox2.Controls.Add(this.lblCreatedByUserID);
-            this.groupBox2.Controls.Add(this.label19);
-            this.groupBox2.Controls.Add(this.pictureBox10);
-            this.groupBox2.Controls.Add(this.lblOldLicenseID);
-            this.groupBox2.Controls.Add(this.label17);
-            this.groupBox2.Controls.Add(this.pictureBox9);
-            this.groupBox2.Controls.Add(this.lblRenewedLicenseID);
-            this.groupBox2.Controls.Add(this.label15);
-            this.groupBox2.Controls.Add(this.pictureBox5);
-            this.groupBox2.Controls.Add(this.lblApplicationDate);
-            this.groupBox2.Controls.Add(this.label7);
-            this.groupBox2.Controls.Add(this.pictureBox4);
-            this.groupBox2.Controls.Add(this.lblRLAppID);
-            this.groupBox2.Controls.Add(this.label3);
-            this.groupBox2.Location = new System.Drawing.Point(12, 528);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(1053, 145);
-            this.groupBox2.TabIndex = 23;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Application Info For License Replacement";
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.pictureBox2);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.lblApplicationFees);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.label5);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.pictureBox11);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.lblCreatedByUserID);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.label19);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.pictureBox10);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.lblOldLicenseID);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.label17);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.pictureBox9);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.lblRenewedLicenseID);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.label15);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.pictureBox5);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.lblApplicationDate);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.label7);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.pictureBox4);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.lblRLAppID);
+            this.gbApplicationInfoForNewLicense.Controls.Add(this.label3);
+            this.gbApplicationInfoForNewLicense.Location = new System.Drawing.Point(12, 528);
+            this.gbApplicationInfoForNewLicense.Name = "gbApplicationInfoForNewLicense";
+            this.gbApplicationInfoForNewLicense.Size = new System.Drawing.Size(1053, 145);
+            this.gbApplicationInfoForNewLicense.TabIndex = 23;
+            this.gbApplicationInfoForNewLicense.TabStop = false;
+            this.gbApplicationInfoForNewLicense.Text = "Application Info For License Replacement";
             // 
             // pictureBox2
             // 
@@ -353,7 +353,7 @@
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Image = global::DVLD_PresentationLayer.Properties.Resources.CloseSmall1;
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(737, 696);
+            this.btnClose.Location = new System.Drawing.Point(679, 696);
             this.btnClose.Name = "btnClose";
             this.btnClose.Padding = new System.Windows.Forms.Padding(15, 0, 15, 0);
             this.btnClose.Size = new System.Drawing.Size(135, 43);
@@ -369,12 +369,12 @@
             this.btnReplace.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReplace.Image = global::DVLD_PresentationLayer.Properties.Resources.New_Driving_License_32;
             this.btnReplace.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReplace.Location = new System.Drawing.Point(903, 696);
+            this.btnReplace.Location = new System.Drawing.Point(836, 696);
             this.btnReplace.Name = "btnReplace";
             this.btnReplace.Padding = new System.Windows.Forms.Padding(15, 0, 15, 0);
-            this.btnReplace.Size = new System.Drawing.Size(161, 43);
+            this.btnReplace.Size = new System.Drawing.Size(228, 43);
             this.btnReplace.TabIndex = 25;
-            this.btnReplace.Text = "Replace";
+            this.btnReplace.Text = "Issue Replacement";
             this.btnReplace.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnReplace.UseVisualStyleBackColor = true;
             this.btnReplace.Click += new System.EventHandler(this.btnReplace_Click);
@@ -398,7 +398,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnReplace);
             this.Controls.Add(this.lblMain);
-            this.Controls.Add(this.groupBox2);
+            this.Controls.Add(this.gbApplicationInfoForNewLicense);
             this.Controls.Add(this.gbReplacementFor);
             this.Controls.Add(this.ctrlLicenseInfoWithFilter1);
             this.Name = "frmReplacementForLostOrDamagedLicenseApplication";
@@ -407,8 +407,8 @@
             this.Load += new System.EventHandler(this.frmReplacementForLostOrDamagedLicenseApplication_Load);
             this.gbReplacementFor.ResumeLayout(false);
             this.gbReplacementFor.PerformLayout();
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
+            this.gbApplicationInfoForNewLicense.ResumeLayout(false);
+            this.gbApplicationInfoForNewLicense.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).EndInit();
@@ -426,7 +426,7 @@
         private System.Windows.Forms.GroupBox gbReplacementFor;
         private System.Windows.Forms.RadioButton rbLostLicense;
         private System.Windows.Forms.RadioButton rbDamagedLicense;
-        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.GroupBox gbApplicationInfoForNewLicense;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Label lblApplicationFees;
         private System.Windows.Forms.Label label5;

@@ -13,12 +13,21 @@ using System.Windows.Forms;
 namespace DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged {
     public partial class frmReplacementForLostOrDamagedLicenseApplication : Form {
 
-        enum enMode { Damaged = 0, Lost = 1};
-        private enMode _Mode = enMode.Damaged;
-
-
         private int _DamagedLicenseID = -1;
         private clsLicense _DamagedLicense;
+
+
+        private int _GetApplicationType {
+            get {
+                if (rbDamagedLicense.Checked) {
+                    return (int)clsApplication.enApplicationType.ReplaceDamagedDrivingLicense;
+                }
+                else {
+                    return (int)clsApplication.enApplicationType.ReplaceLostDrivingLicense;
+                }
+            }
+        }
+
 
 
         public frmReplacementForLostOrDamagedLicenseApplication() {
@@ -26,7 +35,8 @@ namespace DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged {
         }
 
         private void frmReplacementForLostOrDamagedLicenseApplication_Load(object sender, EventArgs e) {
-
+            gbReplacementFor.Font = new Font("Microsoft Sans Serif", 12, FontStyle.Regular);
+            gbApplicationInfoForNewLicense.Font = new Font("Microsoft Sans Serif", 12, FontStyle.Regular);
             _ResetDefaultValues();
         }
 
@@ -69,12 +79,7 @@ namespace DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged {
             }
 
 
-            if(this._Mode == enMode.Damaged) {
-                _SetDataForDamagedLicense();
-            }
-            else {
-                _SetDataForLostLicense();
-            }
+            _SetDataInControls();
 
             gbReplacementFor.Enabled = true;
             btnReplace.Enabled = true;
@@ -84,7 +89,6 @@ namespace DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged {
 
         private void _ResetDefaultValues() {
             rbDamagedLicense.Checked = true;
-            this._Mode = enMode.Damaged;
             this._DamagedLicenseID = -1;
             this._DamagedLicense = null;
 
@@ -105,15 +109,10 @@ namespace DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged {
             gbReplacementFor.Enabled = false;
         }
 
-        private void _SetDataForDamagedLicense() {
-            lblApplicationFees.Text = clsApplicationType.Find((int)clsApplication.enApplicationType.ReplaceDamagedDrivingLicense).ApplicationTypeFees.ToString();
-            lblApplicationDate.Text = DateTime.Now.ToShortDateString();
-            lblOldLicenseID.Text = _DamagedLicenseID.ToString();
-            lblCreatedByUserID.Text = clsGlobal.CurrentUser.User.UserID.ToString();
-        }
+        private void _SetDataInControls() {
 
-        private void _SetDataForLostLicense() {
-            lblApplicationFees.Text = clsApplicationType.Find((int)clsApplication.enApplicationType.ReplaceLostDrivingLicense).ApplicationTypeFees.ToString();
+            lblApplicationFees.Text = clsApplicationType.Find(this._GetApplicationType).ApplicationTypeFees.ToString();
+
             lblApplicationDate.Text = DateTime.Now.ToShortDateString();
             lblOldLicenseID.Text = _DamagedLicenseID.ToString();
             lblCreatedByUserID.Text = clsGlobal.CurrentUser.User.UserID.ToString();
@@ -123,15 +122,14 @@ namespace DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged {
         private void rbDamagedLicense_CheckedChanged(object sender, EventArgs e) {
 
             if (rbDamagedLicense.Checked) {
-                this._Mode = enMode.Damaged;
                 lblMain.Text = "Replacement For Damage License";
-                _SetDataForDamagedLicense();
             }
             else {
-                this._Mode = enMode.Lost;
                 lblMain.Text = "Replacement For Lost License";
-                _SetDataForLostLicense();
             }
+
+            lblApplicationFees.Text = clsApplicationType.Find(this._GetApplicationType).ApplicationTypeFees.ToString();
+
         }
 
         private void btnClose_Click(object sender, EventArgs e) {
@@ -145,8 +143,7 @@ namespace DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged {
 
         private void btnReplace_Click(object sender, EventArgs e) {
 
-            clsApplication.enApplicationType ApplicationTypeID = (this._Mode == enMode.Damaged ? clsApplication.enApplicationType.ReplaceDamagedDrivingLicense : clsApplication.enApplicationType.ReplaceLostDrivingLicense);
-            clsLicense ReplacedLicense = _DamagedLicense.ReplaceLicense(clsGlobal.CurrentUser.User.UserID, ApplicationTypeID);
+            clsLicense ReplacedLicense = _DamagedLicense.ReplaceLicense(clsGlobal.CurrentUser.User.UserID, (clsApplication.enApplicationType)_GetApplicationType);
 
             if (ReplacedLicense != null) {
 
@@ -170,5 +167,7 @@ namespace DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged {
             frmShowLicenseInfo frm = new frmShowLicenseInfo(Convert.ToInt32(lblRenewedLicenseID.Text));
             frm.ShowDialog();
         }
+
+      
     }
 }

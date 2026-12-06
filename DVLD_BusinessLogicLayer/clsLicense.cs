@@ -333,7 +333,7 @@ namespace DVLD_BusinessLogicLayer {
             NewLicense.LicenseClassID = this.LicenseClassID;
             NewLicense.LicenseClass = this.LicenseClass;
             NewLicense.CreatedByUserID = CurrentUserID;
-            NewLicense.IssueDate = this.IssueDate;
+            NewLicense.IssueDate = DateTime.Now;
             NewLicense.ExpirationDate = this.ExpirationDate;
             if(ApplicationTypeID == clsApplication.enApplicationType.ReplaceDamagedDrivingLicense) {
 
@@ -346,7 +346,7 @@ namespace DVLD_BusinessLogicLayer {
 
             NewLicense.IsActive = true;
             NewLicense.Notes = this.Notes;
-            NewLicense.PaidFees = this.LicenseClass.ClassFees;
+            NewLicense.PaidFees = 0;
 
             if (NewLicense.Save()) {
                 // Deactivate old licnese
