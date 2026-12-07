@@ -139,7 +139,7 @@ namespace DVLD_PresentationLayer.Licenses {
         }
 
         private void lblLinkShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) {
-            frmLicenseHistory frm = new frmLicenseHistory(_OldLicenseInfo.Driver.Person.NationalNo);
+            frmLicenseHistory frm = new frmLicenseHistory(_OldLicenseInfo.Driver.Person.PersonID);
             frm.ShowDialog();
         }
     }

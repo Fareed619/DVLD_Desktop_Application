@@ -195,9 +195,9 @@ namespace DVLD_PresentationLayer
         }
 
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e) {
-            string NationalNo = (string)dgvDrivers.CurrentRow.Cells["NationalNo"].Value;
+            int PersonID = (int)dgvDrivers.CurrentRow.Cells["PersonID"].Value;
 
-            frmLicenseHistory frm = new frmLicenseHistory(NationalNo);
+            frmLicenseHistory frm = new frmLicenseHistory(PersonID);
             frm.ShowDialog();
             
         }

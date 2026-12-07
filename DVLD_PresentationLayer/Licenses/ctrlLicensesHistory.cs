@@ -12,6 +12,10 @@ using System.Windows.Forms;
 namespace DVLD_PresentationLayer.Licenses {
     public partial class ctrlLicensesHistory : UserControl {
 
+        private int _DriverID = -1;
+        private clsDriver _Driver;
+            
+
         private int _LocalLicensesRecords {
             get {
                 return dgvLocalLicenses.Rows.Count;
@@ -36,32 +40,63 @@ namespace DVLD_PresentationLayer.Licenses {
         }
 
 
-        public bool LoadLocalLicenses(int PersonID) {
 
-            dgvInternationalLicenses.DataSource = clsLicense.GetAllLocalLicensesForPerson(PersonID);
+        public bool LoadLicensesInfoByPersonID(int PersonID) {
+
+            _Driver = clsDriver.FindByPersonID(PersonID);
+
+            if (_Driver == null) {
+
+                MessageBox.Show($"This Person has no licenses", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Clear();
+                return false;
+            }
+
+            _DriverID = _Driver.DriverID;
+
+            _LoadLocalLicenses();
+            _LoadInternationalLicenses();
+            return true;
+        }
+
+        public bool LoadLicensesInfoByDriverID(int DriverID) {
+            _DriverID = DriverID;
+            _Driver = clsDriver.FindByDriverID(DriverID);
+
+            if(_Driver == null) {
+
+                MessageBox.Show($"This Person has no licenses", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Clear();
+                return false;
+            }
+
+            _LoadLocalLicenses();
+            _LoadInternationalLicenses();
+            return true;
+        }
+
+        public void Clear() {
+            dgvLocalLicenses.DataSource = null;
+            dgvInternationalLicenses.DataSource = null;
+        }
+
+        private bool _LoadLocalLicenses() {
+
+            dgvLocalLicenses.DataSource = clsDriver.GetLocalLicensesByDriverID(_DriverID);
 
             _SetLocalDGVSettings();
             return true;
         }
 
-        public bool LoadLocalLicenses(string NatinoalNo) {
+        private bool _LoadInternationalLicenses() {
+            dgvInternationalLicenses.DataSource = clsDriver.GetInternationalLicensesByDriverID(_DriverID);
 
-            dgvLocalLicenses.DataSource = clsLicense.GetAllLocalLicensesForPerson(NatinoalNo);
-
-            _SetLocalDGVSettings();
+            _SetInternationalDGVSettings();
             return true;
         }
 
-        // TODO: 
-        public bool LoadInternationalLicenses(int PersonID) {
-            return false;
-        }
-        public bool LoadInternationalLicenses(string NatinoalNo) {
-            return false;
-        }
 
-
-
+ 
         private void _SetTabControlFontSettings() {
             // Save the original default font
             Font defaultFont = this.Font;
@@ -133,7 +168,7 @@ namespace DVLD_PresentationLayer.Licenses {
             }
 
         }
-
+       
 
         private void dgvLocalLicenses_DataSourceChanged(object sender, EventArgs e) {
             lblLocalLicenses.Text = $"#Records: {_LocalLicensesRecords}";
@@ -142,6 +177,20 @@ namespace DVLD_PresentationLayer.Licenses {
         private void dgvInternationalLicenses_DataSourceChanged(object sender, EventArgs e) {
             lblInternationalRecords.Text = $"#Records: {_InternationalLicensesRecords}";
 
+        }
+
+
+
+        // International
+        private void showLicenseInfoToolStripMenuItem_Click(object sender, EventArgs e) {
+            // TODO
+        }
+
+        // Local
+        private void showLicenseInfoToolStripMenuItem1_Click(object sender, EventArgs e) {
+
+            frmShowLicenseInfo frm = new frmShowLicenseInfo((int)dgvLocalLicenses.CurrentRow.Cells["LicenseID"].Value);
+            frm.ShowDialog();
         }
     }
 }

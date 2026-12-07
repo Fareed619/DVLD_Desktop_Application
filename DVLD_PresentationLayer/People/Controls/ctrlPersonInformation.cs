@@ -60,7 +60,7 @@ namespace DVLD_PresentationLayer.Controls {
             lblNationalNo.Text = _Person.NationalNo;
             lblName.Text = _Person.FirstName + " " + _Person.SecondName + " " + _Person.ThirdName + " " + _Person.LastName;
             lblDateOfBirth.Text = _Person.DateOfBirth.ToString("dd/MM/yyyy");
-            lblEmail.Text = _Person.Email;
+            lblEmail.Text = _Person.Email == "" ? "No Email Provided": _Person.Email;
 
 
 
@@ -113,7 +113,8 @@ namespace DVLD_PresentationLayer.Controls {
             lblNationalNo.Text = _Person.NationalNo;
             lblName.Text = _Person.FirstName + " " + _Person.SecondName + " " + _Person.ThirdName + " " + _Person.LastName;
             lblDateOfBirth.Text = _Person.DateOfBirth.ToString("dd/MM/yyyy");
-            lblEmail.Text = _Person.Email;
+            lblEmail.Text = _Person.Email == "" ? "No Email Provided" : _Person.Email;
+
 
 
 

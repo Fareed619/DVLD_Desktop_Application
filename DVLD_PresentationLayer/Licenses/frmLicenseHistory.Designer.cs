@@ -68,6 +68,7 @@
             this.ctrlPersonCardWithFilter1.ShowAddPerson = true;
             this.ctrlPersonCardWithFilter1.Size = new System.Drawing.Size(1062, 380);
             this.ctrlPersonCardWithFilter1.TabIndex = 0;
+            this.ctrlPersonCardWithFilter1.PersonSelected += new System.Action<int>(this.ctrlPersonCardWithFilter1_PersonSelected);
             // 
             // frmLicenseHistory
             // 

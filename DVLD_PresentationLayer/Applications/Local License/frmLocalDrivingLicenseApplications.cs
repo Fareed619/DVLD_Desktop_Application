@@ -349,7 +349,8 @@ namespace DVLD_PresentationLayer.Applications.Local_License {
 
         private void showPersonLicesneHistoryToolStripMenuItem1_Click(object sender, EventArgs e) {
 
-            frmLicenseHistory frm = new frmLicenseHistory((string)dgvLocalApplications.CurrentRow.Cells["NationalNo"].Value);
+            clsLocalDrivingLicenseApplication Application = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseID((int)dgvLocalApplications.CurrentRow.Cells["LocalDrivingLicenseApplicationID"].Value);
+            frmLicenseHistory frm = new frmLicenseHistory(Application.ApplicantPersonID);
             frm.ShowDialog();
         }
 

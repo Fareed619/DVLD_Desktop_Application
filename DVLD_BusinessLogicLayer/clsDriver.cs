@@ -79,6 +79,7 @@ namespace DVLD_BusinessLogicLayer {
 
         }
 
+
         static public DataTable ListDrivers() {
 
             return clsDriverData.ListDrivers();
@@ -122,6 +123,15 @@ namespace DVLD_BusinessLogicLayer {
             }
 
             return false;
+        }
+
+        static public DataTable GetLocalLicensesByDriverID(int driverID) {
+            return clsDriverData.GetLocalLicensesByDriverID(driverID);
+        }
+
+        static public DataTable GetInternationalLicensesByDriverID(int driverID) {
+            return clsDriverData.GetInterationalLicensesByDriverID(driverID);
+
         }
 
     }
