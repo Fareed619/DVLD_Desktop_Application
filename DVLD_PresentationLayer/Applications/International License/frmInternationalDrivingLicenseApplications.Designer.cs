@@ -163,7 +163,7 @@
             this.toolStripSeparator2,
             this.showDriverLicensesHistoryToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(345, 158);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(345, 130);
             // 
             // showPerosnDetailsToolStripMenuItem
             // 

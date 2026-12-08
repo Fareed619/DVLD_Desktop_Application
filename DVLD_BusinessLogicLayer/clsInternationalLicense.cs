@@ -134,7 +134,7 @@ namespace DVLD_BusinessLogicLayer {
         }
 
         static public DataTable GetAllInternationalLicensesForDriver(int DriverID) {
-            return clsInternationalLicenseData.GetAllLicensesForDriver(DriverID);
+            return clsInternationalLicenseData.GetDriverInternationalLicenses(DriverID);
         }
 
         static public clsInternationalLicense FindInternationalLicense(int licenseID) {

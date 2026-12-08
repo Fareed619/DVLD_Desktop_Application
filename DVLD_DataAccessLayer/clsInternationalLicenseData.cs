@@ -170,25 +170,20 @@ namespace DVLD_DataAccessLayer {
 
             return Licenses;
         }
-        static public DataTable GetAllLicensesForDriver(int DriverID) {
+        static public DataTable GetDriverInternationalLicenses(int DriverID) {
             DataTable Licenses = new DataTable();
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
             string query = @"SELECT
-	                            IntL.InternationalLicenseID,
-	                            Applications.ApplicationID,
-	                            IntL.IssuedUsingLocalLicenseID,
+	                            InternationalLicenseID,
+	                            ApplicationID,
+	                            IssuedUsingLocalLicenseID,
 	                            IssueDate,
 	                            ExpirationDate,
 	                            IsActive
 	
                             FROM InternationalLicenses AS IntL
-                            INNER JOIN Applications
-	                            ON IntL.ApplicationID = Applications.ApplicationID
-                            INNER JOIN People
-	                            ON Applications.ApplicantPersonID = People.PersonID
-
                             WHERE IntL = @DriverID; ";
 
             SqlCommand Command = new SqlCommand(query, Connection);
@@ -303,12 +298,17 @@ namespace DVLD_DataAccessLayer {
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = @"SELECT 
+            string query = @"SELECT TOP 1 
 	                            IntL.InternationalLicenseID
+
                             FROM InternationalLicenses AS IntL
                             INNER JOIN Applications AS App
 	                            ON IntL.ApplicationID = App.ApplicationID
-                            WHERE App.ApplicantPersonID = @PersonID AND IntL.IsActive = 1; ";
+
+                            WHERE App.ApplicantPersonID = @PersonID AND
+                            IntL.IsActive = 1 AND
+                            GETDATE() BETWEEN IssueDate AND ExpirationDate
+                             ORDER BY ExpirationDate DESC ;";
 
 
 
@@ -347,13 +347,67 @@ namespace DVLD_DataAccessLayer {
 
         }
 
+        static public int GetActiveLicenseIDByDriverID(int DriverID) {
+
+            int ID = -1;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT TOP 1
+	                            InternationalLicenseID
+                            FROM InternationalLicenses
+                            WHERE DriverID = @DriverID AND IsActive = 1 AND 
+                            GETDATE() BETWEEN IssueDate AND ExpirationDate 
+                            ORDER BY ExpirationDate DESC; ";
+
+
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@DriverID", DriverID);
+
+
+
+            try {
+                Connection.Open();
+
+                object result = Command.ExecuteScalar();
+
+                if (result != null && int.TryParse(result.ToString(), out int insertedLicense)) {
+
+                    ID = insertedLicense;
+                }
+                else {
+                    ID = -1;
+                }
+
+
+            }
+            catch (Exception ex) {
+                //throw new Exception("Error in clsManagePeopleData.Find: " + ex.Message);
+                ID = -1;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+
+            return ID;
+
+        }
+
         static public int AddNewLicense(clsInternationalLicenseDTO License) {
 
             int ID = -1;
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = @"INSERT INTO InternationalLicenses(ApplicationID, DriverID, IssuedUsingLocalLicenseID, IssueDate, ExpirationDate, IsActive, CreatedByUserID)
+            string query = @"UPDATE InternationalLicenses
+                             SET IsActive = 0
+                             WHERE DriverID = @DriverID;
+
+                             INSERT INTO InternationalLicenses(ApplicationID, DriverID, IssuedUsingLocalLicenseID, IssueDate, ExpirationDate, IsActive, CreatedByUserID)
                              VALUES(@ApplicationID, @DriverID, @IssuedUsingLocalLicenseID, @IssueDate, @ExpirationDate, @IsActive,  @CreatedByUserID);
                              SELECT SCOPE_IDENTITY();";
 

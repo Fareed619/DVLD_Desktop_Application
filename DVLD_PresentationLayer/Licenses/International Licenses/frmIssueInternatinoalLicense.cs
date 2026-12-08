@@ -146,7 +146,7 @@ namespace DVLD_PresentationLayer.Licenses.International_Licenses {
             _InternationalLicense.IssuedUsingLocalLicenseID = _LocalLicense.LicenseID;
             _InternationalLicense.DriverID = _LocalLicense.DriverID;
             _InternationalLicense.IssueDate = DateTime.Now;
-            _InternationalLicense.ExpirationDate = _InternationalLicense.IssueDate.AddYears(clsLicenseClass.Find(_LocalLicense.LicenseClassID).DefaultValidityLength);
+            _InternationalLicense.ExpirationDate = _InternationalLicense.IssueDate.AddYears(1);
             _InternationalLicense.IsActive = true;
 
 
