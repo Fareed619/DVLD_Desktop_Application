@@ -452,7 +452,7 @@
             // 
             // pictureBox6
             // 
-            this.pictureBox6.Image = global::DVLD_PresentationLayer.Properties.Resources.card;
+            this.pictureBox6.Image = global::DVLD_PresentationLayer.Properties.Resources.Driver_License_32;
             this.pictureBox6.Location = new System.Drawing.Point(168, 106);
             this.pictureBox6.Name = "pictureBox6";
             this.pictureBox6.Size = new System.Drawing.Size(40, 31);

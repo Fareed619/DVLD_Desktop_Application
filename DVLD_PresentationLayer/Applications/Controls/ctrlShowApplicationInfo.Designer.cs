@@ -282,7 +282,7 @@
             // 
             // pictureBox10
             // 
-            this.pictureBox10.Image = global::DVLD_PresentationLayer.Properties.Resources.calendar;
+            this.pictureBox10.Image = global::DVLD_PresentationLayer.Properties.Resources.Calendar_32;
             this.pictureBox10.Location = new System.Drawing.Point(777, 75);
             this.pictureBox10.Name = "pictureBox10";
             this.pictureBox10.Size = new System.Drawing.Size(40, 31);
@@ -313,7 +313,7 @@
             // 
             // pictureBox9
             // 
-            this.pictureBox9.Image = global::DVLD_PresentationLayer.Properties.Resources.calendar;
+            this.pictureBox9.Image = global::DVLD_PresentationLayer.Properties.Resources.Calendar_32;
             this.pictureBox9.Location = new System.Drawing.Point(777, 38);
             this.pictureBox9.Name = "pictureBox9";
             this.pictureBox9.Size = new System.Drawing.Size(40, 31);
@@ -344,7 +344,7 @@
             // 
             // pictureBox8
             // 
-            this.pictureBox8.Image = global::DVLD_PresentationLayer.Properties.Resources.man;
+            this.pictureBox8.Image = global::DVLD_PresentationLayer.Properties.Resources.Man_32;
             this.pictureBox8.Location = new System.Drawing.Point(131, 188);
             this.pictureBox8.Name = "pictureBox8";
             this.pictureBox8.Size = new System.Drawing.Size(40, 31);
@@ -355,11 +355,11 @@
             // lblApplicant
             // 
             this.lblApplicant.AutoSize = true;
-            this.lblApplicant.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblApplicant.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.lblApplicant.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblApplicant.ForeColor = System.Drawing.Color.Brown;
             this.lblApplicant.Location = new System.Drawing.Point(194, 190);
             this.lblApplicant.Name = "lblApplicant";
-            this.lblApplicant.Size = new System.Drawing.Size(45, 25);
+            this.lblApplicant.Size = new System.Drawing.Size(48, 25);
             this.lblApplicant.TabIndex = 22;
             this.lblApplicant.Text = "???";
             // 
@@ -468,7 +468,7 @@
             // 
             // pictureBox4
             // 
-            this.pictureBox4.Image = global::DVLD_PresentationLayer.Properties.Resources.card;
+            this.pictureBox4.Image = global::DVLD_PresentationLayer.Properties.Resources.Number_32;
             this.pictureBox4.Location = new System.Drawing.Point(131, 40);
             this.pictureBox4.Name = "pictureBox4";
             this.pictureBox4.Size = new System.Drawing.Size(40, 31);
