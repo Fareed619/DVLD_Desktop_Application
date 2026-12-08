@@ -351,10 +351,55 @@ namespace DVLD_DataAccessLayer {
             return Licenses;
         }
 
-
-        //TODO
         static public DataTable GetInterationalLicensesByDriverID(int DriverID) {
-            return null;
+
+            DataTable Licenses = new DataTable();
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT
+	                            IntL.InternationalLicenseID,
+	                            Applications.ApplicationID,
+	                            IntL.IssuedUsingLocalLicenseID,
+	                            IssueDate,
+	                            ExpirationDate,
+	                            IsActive
+	
+                            FROM InternationalLicenses AS IntL
+                            INNER JOIN Applications
+	                            ON IntL.ApplicationID = Applications.ApplicationID
+                            INNER JOIN People
+	                            ON Applications.ApplicantPersonID = People.PersonID
+
+                            WHERE IntL.DriverID= @DriverID; ";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@DriverID", DriverID);
+
+            try {
+                Connection.Open();
+
+                SqlDataReader reader = Command.ExecuteReader();
+
+                if (reader.HasRows) {
+                    Licenses.Load(reader);
+                }
+                else {
+                    Licenses = null;
+                }
+
+            }
+            catch (Exception Ex) {
+
+                Licenses = null;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return Licenses;
         }
 
 

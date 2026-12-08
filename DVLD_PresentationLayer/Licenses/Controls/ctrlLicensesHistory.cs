@@ -1,4 +1,5 @@
 ﻿using DVLD_BusinessLogicLayer;
+using DVLD_PresentationLayer.Licenses.International_Licenses;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -81,7 +82,6 @@ namespace DVLD_PresentationLayer.Licenses {
         }
 
         private bool _LoadLocalLicenses() {
-
             dgvLocalLicenses.DataSource = clsDriver.GetLocalLicensesByDriverID(_DriverID);
 
             _SetLocalDGVSettings();
@@ -140,24 +140,26 @@ namespace DVLD_PresentationLayer.Licenses {
         }
         private void _SetInternationalDGVSettings() {
 
+
             if (_InternationalLicensesRecords > 0) {
 
-                dgvInternationalLicenses.Columns[0].Width = 120;
-                dgvInternationalLicenses.Columns[0].HeaderText = "Lic.ID";
+                //dgvInternationalLicenses.Columns[0].Width = 150;
+                dgvInternationalLicenses.Columns[0].HeaderText = "Int.License.ID";
 
-                dgvInternationalLicenses.Columns[1].Width = 120;
+
+                //dgvInternationalLicenses.Columns[1].Width = 120;
                 dgvInternationalLicenses.Columns[1].HeaderText = "App ID";
 
-                dgvInternationalLicenses.Columns[2].Width = 250;
-                dgvInternationalLicenses.Columns[2].HeaderText = "Class Name";
+                //dgvInternationalLicenses.Columns[2].Width = 250;
+                dgvInternationalLicenses.Columns[2].HeaderText = "L.License ID";
 
-                dgvInternationalLicenses.Columns[3].Width = 150;
+                //dgvInternationalLicenses.Columns[3].Width = 150;
                 dgvInternationalLicenses.Columns[3].HeaderText = "Issue Date";
 
-                dgvInternationalLicenses.Columns[4].Width = 170;
+                //dgvInternationalLicenses.Columns[4].Width = 170;
                 dgvInternationalLicenses.Columns[4].HeaderText = "Expiration Date";
 
-                dgvInternationalLicenses.Columns[5].Width = 120;
+                //dgvInternationalLicenses.Columns[5].Width = 120;
                 dgvInternationalLicenses.Columns[5].HeaderText = "Is Active";
 
 
@@ -183,7 +185,9 @@ namespace DVLD_PresentationLayer.Licenses {
 
         // International
         private void showLicenseInfoToolStripMenuItem_Click(object sender, EventArgs e) {
-            // TODO
+            frmShowInternatinoalLicenseInfo frm = new frmShowInternatinoalLicenseInfo((int)dgvInternationalLicenses.CurrentRow.Cells["InternationalLicenseID"].Value);
+            frm.ShowDialog();
+
         }
 
         // Local
@@ -191,6 +195,11 @@ namespace DVLD_PresentationLayer.Licenses {
 
             frmShowLicenseInfo frm = new frmShowLicenseInfo((int)dgvLocalLicenses.CurrentRow.Cells["LicenseID"].Value);
             frm.ShowDialog();
+        }
+
+        private void dgvInternationalLicenses_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e) {
+            //_SetInternationalDGVSettings();
+
         }
     }
 }

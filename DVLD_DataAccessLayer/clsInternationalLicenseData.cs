@@ -18,7 +18,7 @@ namespace DVLD_DataAccessLayer {
               internationalLicenseID: (int)reader["InternationalLicenseID"],
               applicationID: (int)reader["ApplicationID"],
               driverID: (int)reader["DriverID"],
-              localLicenseID: (int)reader["IssueUsingLocalLicenseID"],
+              issuedUsingLocalLicenseID: (int)reader["IssuedUsingLocalLicenseID"],
               createdByUserID: (int)reader["CreatedByUserID"],
               issueDate: (DateTime)reader["IssueDate"],
               expirationDate: (DateTime)reader["ExpirationDate"],
@@ -34,7 +34,15 @@ namespace DVLD_DataAccessLayer {
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = "SELECT * FROM InternationalLicenses; ";
+            string query = @"SELECT 
+	                            InternationalLicenseID,
+	                            ApplicationID,
+	                            DriverID,
+	                            IssuedUsingLocalLicenseID,
+	                            IssueDate,
+	                            ExpirationDate,
+	                            IsActive
+                            FROM InternationalLicenses; ";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
@@ -345,15 +353,15 @@ namespace DVLD_DataAccessLayer {
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = @"INSERT INTO InternationalLicenses(ApplicationID, DriverID, IssueUsingLocalLicenseID, IssueDate, ExpirationDate, IsActive, CreatedByUserID)
-                             VALUES(@ApplicationID, @DriverID, @IssueUsingLocalLicenseID, @IssueDate, @ExpirationDate, @IsActive,  @CreatedByUserID);
+            string query = @"INSERT INTO InternationalLicenses(ApplicationID, DriverID, IssuedUsingLocalLicenseID, IssueDate, ExpirationDate, IsActive, CreatedByUserID)
+                             VALUES(@ApplicationID, @DriverID, @IssuedUsingLocalLicenseID, @IssueDate, @ExpirationDate, @IsActive,  @CreatedByUserID);
                              SELECT SCOPE_IDENTITY();";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
             Command.Parameters.AddWithValue("@ApplicationID", License.ApplicationID);
             Command.Parameters.AddWithValue("@DriverID", License.DriverID);
-            Command.Parameters.AddWithValue("@IssueUsingLocalLicenseID", License.LocalLicenseID);
+            Command.Parameters.AddWithValue("@IssuedUsingLocalLicenseID", License.IssuedUsingLocalLicenseID);
             Command.Parameters.AddWithValue("@IssueDate", License.IssueDate);
             Command.Parameters.AddWithValue("@ExpirationDate", License.ExpirationDate);
             Command.Parameters.AddWithValue("@IsActive", License.IsActive);
@@ -405,7 +413,7 @@ namespace DVLD_DataAccessLayer {
 
             Command.Parameters.AddWithValue("@ApplicationID", License.ApplicationID);
             Command.Parameters.AddWithValue("@DriverID", License.DriverID);
-            Command.Parameters.AddWithValue("@IssueUsingLocalLicenseID", License.LocalLicenseID);
+            Command.Parameters.AddWithValue("@IssueUsingLocalLicenseID", License.IssuedUsingLocalLicenseID);
             Command.Parameters.AddWithValue("@IssueDate", License.IssueDate);
             Command.Parameters.AddWithValue("@ExpirationDate", License.ExpirationDate);
             Command.Parameters.AddWithValue("@IsActive", License.IsActive);

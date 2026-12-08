@@ -20,7 +20,7 @@ namespace DVLD_BusinessLogicLayer {
              internationalLicense: DTO.InternationalLicenseID,
              applicationID: DTO.ApplicationID,
              driverID: DTO.DriverID,
-             localLicenseID: DTO.LocalLicenseID,
+             issuedUsingLocalLicenseID: DTO.IssuedUsingLocalLicenseID,
              createdByUserID: DTO.CreatedByUserID,
              issueDate: DTO.IssueDate,
              expirationDate: DTO.ExpirationDate,
@@ -36,7 +36,7 @@ namespace DVLD_BusinessLogicLayer {
              internationalLicenseID: License.InternationalLicenseID,
              applicationID: License.ApplicationID,
              driverID: License.DriverID,
-             localLicenseID: License.LocalLicenseID,
+             issuedUsingLocalLicenseID: License.IssuedUsingLocalLicenseID,
              createdByUserID: License.CreatedByUserID,
              issueDate: License.IssueDate,
              expirationDate: License.ExpirationDate,
@@ -53,7 +53,7 @@ namespace DVLD_BusinessLogicLayer {
         
         public int InternationalLicenseID { get; set; }
         public int ApplicationID { get; set; }
-        public int LocalLicenseID { get; set; }
+        public int IssuedUsingLocalLicenseID { get; set; }
         public int DriverID { get; set; }
         public int CreatedByUserID { get; set; }
         public DateTime IssueDate { get; set; }
@@ -74,7 +74,7 @@ namespace DVLD_BusinessLogicLayer {
 
             this.InternationalLicenseID = -1;
             this.ApplicationID = -1;
-            this.LocalLicenseID = -1;
+            this.IssuedUsingLocalLicenseID = -1;
             this.DriverID = -1;
             this.CreatedByUserID = -1;
             this.IssueDate = DateTime.Now;
@@ -86,19 +86,19 @@ namespace DVLD_BusinessLogicLayer {
         }
 
         //Update Constructor
-        private clsInternationalLicense(int internationalLicense, int applicationID, int driverID, int localLicenseID, int createdByUserID, DateTime issueDate, DateTime expirationDate, bool isActive) {
+        private clsInternationalLicense(int internationalLicense, int applicationID, int driverID, int issuedUsingLocalLicenseID, int createdByUserID, DateTime issueDate, DateTime expirationDate, bool isActive) {
 
             this.InternationalLicenseID = internationalLicense;
             this.ApplicationID = applicationID;
             this.DriverID = driverID;
-            this.LocalLicenseID = localLicenseID;
+            this.IssuedUsingLocalLicenseID = issuedUsingLocalLicenseID;
             this.CreatedByUserID = createdByUserID;
             this.IssueDate = issueDate;
             this.ExpirationDate = expirationDate;
             this.IsActive = isActive;
 
             this.Application = clsApplication.Find(this.ApplicationID);
-            this.LocalLicense = clsLicense.Find(this.LocalLicenseID);
+            this.LocalLicense = clsLicense.Find(this.IssuedUsingLocalLicenseID);
             this.Driver = clsDriver.FindByDriverID(this.DriverID);
             this.CreatedByUser = clsUser.Find(this.CreatedByUserID);
 
@@ -154,16 +154,53 @@ namespace DVLD_BusinessLogicLayer {
             return GetActiveLicenseIDByPersonID(PersonID) != -1;
         }
 
-
         static public int GetActiveLicenseIDByPersonID(int PersonID) {
 
             return clsInternationalLicenseData.GetActiveLicenseIDByPersonID(PersonID);
         }
 
 
+
         static public bool Delete(int licenseID) {
 
             return clsInternationalLicenseData.Delete(licenseID);
+        }
+
+        static public clsInternationalLicense IssueLicense(clsLicense _LocalLicense, int CurrentUserID) {
+
+            // 1 - Handle application
+            clsApplication InternationalApplication = new clsApplication();
+
+            InternationalApplication.ApplicationTypeID = clsApplication.enApplicationType.NewInternationalLicense;
+            InternationalApplication.PaidFees = clsApplicationType.Find((int)InternationalApplication.ApplicationTypeID).ApplicationTypeFees;
+            InternationalApplication.ApplicationStatus = clsApplication.enAppStatus.Completed;
+            InternationalApplication.ApplicationDate = DateTime.Now;
+            InternationalApplication.LastStatusDate = DateTime.Now;
+
+            InternationalApplication.ApplicantPersonID = _LocalLicense.Driver.PersonID;
+            InternationalApplication.CreatedByUserID = CurrentUserID;
+
+            if (!InternationalApplication.SaveApplication()) {
+                return null;
+            }
+
+            // 2 - Handle Licnese
+            clsInternationalLicense _InternationalLicense = new clsInternationalLicense();
+
+            _InternationalLicense.ApplicationID = InternationalApplication.ApplicationID;
+            _InternationalLicense.IssuedUsingLocalLicenseID = _LocalLicense.LicenseID;
+            _InternationalLicense.DriverID = _LocalLicense.DriverID;
+            _InternationalLicense.IssueDate = DateTime.Now;
+            _InternationalLicense.ExpirationDate = _InternationalLicense.IssueDate.AddYears(clsLicenseClass.Find(_LocalLicense.LicenseClassID).DefaultValidityLength);
+            _InternationalLicense.IsActive = true;
+            _InternationalLicense.CreatedByUserID = CurrentUserID;
+
+
+            if (!_InternationalLicense.Save()) {
+                return null;
+            }
+
+            return _InternationalLicense;
         }
 
 
@@ -180,7 +217,6 @@ namespace DVLD_BusinessLogicLayer {
                 return false;
             }
         }
-
 
         // Update
         private bool _UpdateLicense() {

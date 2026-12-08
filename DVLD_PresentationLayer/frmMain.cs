@@ -1,7 +1,9 @@
 ﻿using DVLD_PresentationLayer.Applications;
+using DVLD_PresentationLayer.Applications.International_License;
 using DVLD_PresentationLayer.Applications.Local_License;
 using DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged;
 using DVLD_PresentationLayer.Licenses;
+using DVLD_PresentationLayer.Licenses.International_Licenses;
 using DVLD_PresentationLayer.Login;
 using DVLD_PresentationLayer.Tests;
 using DVLD_PresentationLayer.Users;
@@ -97,6 +99,16 @@ namespace DVLD_PresentationLayer
 
         private void lostOrDamagedDrivingLicenseStripMenuItem1_Click(object sender, EventArgs e) {
             frmReplacementForLostOrDamagedLicenseApplication frm = new frmReplacementForLostOrDamagedLicenseApplication();
+            frm.ShowDialog();
+        }
+
+        private void internationalLicenseToolStripMenuItem_Click(object sender, EventArgs e) {
+            frmIssueInternatinoalLicense frm = new frmIssueInternatinoalLicense();
+            frm.ShowDialog();
+        }
+
+        private void internationalLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e) {
+            frmInternationalDrivingLicenseApplications frm = new frmInternationalDrivingLicenseApplications();
             frm.ShowDialog();
         }
     }
