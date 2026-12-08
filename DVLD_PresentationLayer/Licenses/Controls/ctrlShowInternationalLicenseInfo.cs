@@ -33,7 +33,7 @@ namespace DVLD_PresentationLayer.Licenses.Controls {
 
         public bool LoadLicenseInfoByInternationalLicenseID(int InternatinoalLicenseID) {
 
-            clsInternationalLicense LicenseInfo = clsInternationalLicense.Find(InternatinoalLicenseID);
+            clsInternationalLicense LicenseInfo = clsInternationalLicense.FindInternationalLicense(InternatinoalLicenseID);
 
             this.InternationalLicenseID = InternatinoalLicenseID;
 
@@ -48,19 +48,19 @@ namespace DVLD_PresentationLayer.Licenses.Controls {
 
             lblInternationalLicenseID.Text = LicenseInfo.InternationalLicenseID.ToString();
             lblLocalLicenseID.Text = LicenseInfo.IssuedUsingLocalLicenseID.ToString();
-            lblName.Text = LicenseInfo.Application.Applicant.FullName;
-            lblNationalNo.Text = LicenseInfo.Application.Applicant.NationalNo;
-            lblGender.Text = LicenseInfo.Application.Applicant.Gender == 0 ? "Male" : "Female";
+            lblName.Text = LicenseInfo.Applicant.FullName;
+            lblNationalNo.Text = LicenseInfo.Applicant.NationalNo;
+            lblGender.Text = LicenseInfo.Applicant.Gender == 0 ? "Male" : "Female";
             lblIssueDate.Text = LicenseInfo.IssueDate.ToShortDateString();
             lblApplicationID.Text = LicenseInfo.ApplicationID.ToString();
 
             lblIsActive.Text = LicenseInfo.IsActive ? "Yes" : "No";
-            lblDateOfBirth.Text = LicenseInfo.Application.Applicant.DateOfBirth.ToShortDateString();
+            lblDateOfBirth.Text = LicenseInfo.Applicant.DateOfBirth.ToShortDateString();
             lblDriverID.Text = LicenseInfo.DriverID.ToString();
             lblExpirationDate.Text = LicenseInfo.ExpirationDate.ToShortDateString();
 
-            if (string.IsNullOrEmpty(LicenseInfo.Application.Applicant.ImagePath)) {
-                if (LicenseInfo.Application.Applicant.Gender == 1) {
+            if (string.IsNullOrEmpty(LicenseInfo.Applicant.ImagePath)) {
+                if (LicenseInfo.Applicant.Gender == 1) {
                     picBPersonPhoto.Image = Properties.Resources.Male_512;
                 }
                 else {
@@ -68,7 +68,7 @@ namespace DVLD_PresentationLayer.Licenses.Controls {
                 }
             }
             else {
-                picBPersonPhoto.ImageLocation = LicenseInfo.Application.Applicant.ImagePath;
+                picBPersonPhoto.ImageLocation = LicenseInfo.Applicant.ImagePath;
             }
 
 

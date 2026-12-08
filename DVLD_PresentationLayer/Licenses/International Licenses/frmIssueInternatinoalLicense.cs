@@ -129,10 +129,28 @@ namespace DVLD_PresentationLayer.Licenses.International_Licenses {
             }
 
 
-            _InternationalLicense = clsInternationalLicense.IssueLicense(_LocalLicense, clsGlobal.CurrentUser.User.UserID);
+            _InternationalLicense = new clsInternationalLicense();
+
+            // Fill Application's info
+            _InternationalLicense.ApplicationTypeID = clsApplication.enApplicationType.NewInternationalLicense;
+            _InternationalLicense.PaidFees = clsApplicationType.Find((int)_InternationalLicense.ApplicationTypeID).ApplicationTypeFees;
+            _InternationalLicense.ApplicationStatus = clsApplication.enAppStatus.Completed;
+            _InternationalLicense.ApplicationDate = DateTime.Now;
+            _InternationalLicense.LastStatusDate = DateTime.Now;
+
+            _InternationalLicense.ApplicantPersonID = _LocalLicense.Driver.PersonID;
+            _InternationalLicense.CreatedByUserID = clsGlobal.CurrentUser.User.UserID;
 
 
-            if(_InternationalLicense == null) {
+            // 2 - Handle Licnese
+            _InternationalLicense.IssuedUsingLocalLicenseID = _LocalLicense.LicenseID;
+            _InternationalLicense.DriverID = _LocalLicense.DriverID;
+            _InternationalLicense.IssueDate = DateTime.Now;
+            _InternationalLicense.ExpirationDate = _InternationalLicense.IssueDate.AddYears(clsLicenseClass.Find(_LocalLicense.LicenseClassID).DefaultValidityLength);
+            _InternationalLicense.IsActive = true;
+
+
+            if (!_InternationalLicense.Save()) {
                 MessageBox.Show("Issue New International License Failed", "Failure", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }   
