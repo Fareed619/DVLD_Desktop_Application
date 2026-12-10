@@ -1,6 +1,7 @@
 ﻿using DVLD_SharedDTO;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -168,6 +169,44 @@ namespace DVLD_DataAccessLayer {
             return DetainedLicense;
         }
 
+        static public clsDetainedLicenseDTO FindDetaindLicenseByLicenseID(int LicenseID) {
+
+            clsDetainedLicenseDTO DetainedLicense;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = "SELECT * FROM DetainedLicenses WHERE LicenseID = @LicenseID AND IsReleased = 0 ;";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@LicenseID", LicenseID);
+
+            try {
+                Connection.Open();
+
+                SqlDataReader reader = Command.ExecuteReader();
+
+                if (reader.Read()) {
+
+                    DetainedLicense = _MapReaderToDetainedLicenseDTO(reader);
+                }
+                else {
+                    DetainedLicense = null;
+                }
+
+            }
+            catch (Exception Ex) {
+
+                DetainedLicense = null;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return DetainedLicense;
+        }
+
         static public int Insert(clsDetainedLicenseDTO DetainedLicense) {
 
             int ID = -1;
@@ -226,7 +265,7 @@ namespace DVLD_DataAccessLayer {
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
             string query = @"UPDATE DetainedLicenses
-                             SET LicenseID = @LicenseID, DetentionDate = @DetentionDate, FineFees = @FineFees,
+                             SET LicenseID = @LicenseID, DetainDate = @DetentionDate, FineFees = @FineFees,
                              CreatedByUserID = @CreatedByUserID,
                              IsReleased = @IsReleased, ReleaseDate = @ReleaseDate, ReleasedByUserID = @ReleasedByUserID,
                              ReleaseApplicationID = @ReleaseApplicationID

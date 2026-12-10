@@ -2,6 +2,7 @@
 using DVLD_PresentationLayer.Applications.Detained_License;
 using DVLD_PresentationLayer.Applications.International_License;
 using DVLD_PresentationLayer.Applications.Local_License;
+using DVLD_PresentationLayer.Applications.Release_Detained_License;
 using DVLD_PresentationLayer.Applications.Replacement_For_Lost_or_Damaged;
 using DVLD_PresentationLayer.Licenses;
 using DVLD_PresentationLayer.Licenses.International_Licenses;
@@ -115,6 +116,11 @@ namespace DVLD_PresentationLayer
 
         private void detainLicenseToolStripMenuItem1_Click(object sender, EventArgs e) {
             frmDetainLicense frm = new frmDetainLicense();
+            frm.ShowDialog();
+        }
+
+        private void releaseDetainedLicenseToolStripMenuItem_Click(object sender, EventArgs e) {
+            frmReleaseDetainedLicense frm = new frmReleaseDetainedLicense();
             frm.ShowDialog();
         }
     }

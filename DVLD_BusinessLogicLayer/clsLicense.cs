@@ -259,6 +259,12 @@ namespace DVLD_BusinessLogicLayer {
             }
         }
 
+        public clsDetainedLicense GetDetainedLicenseInfo() {
+            return clsDetainedLicense.FindDetaindLicenseByLicenseID(this.LicenseID);
+
+        }
+
+
 
         //TODO:
         // Detain License
@@ -283,6 +289,48 @@ namespace DVLD_BusinessLogicLayer {
             }
 
         }
+
+        public clsDetainedLicense ReleaseDetainedLicense(int CurrentUserID) {
+
+            if (!this.IsDetained) {
+                return null;
+            }
+
+
+            // 1 - Handle Release application
+            clsApplication ReleaseApplication = new clsApplication();
+
+            ReleaseApplication.ApplicationTypeID = clsApplication.enApplicationType.ReleaseDetainedDrivingLicsense;
+            ReleaseApplication.PaidFees = clsApplicationType.Find((int)ReleaseApplication.ApplicationTypeID).ApplicationTypeFees;
+            ReleaseApplication.ApplicationStatus = clsApplication.enAppStatus.Completed;
+            ReleaseApplication.ApplicationDate = DateTime.Now;
+            ReleaseApplication.LastStatusDate = DateTime.Now;
+            ReleaseApplication.ApplicantPersonID = this.Application.ApplicantPersonID;
+            ReleaseApplication.CreatedByUserID = CurrentUserID;
+
+            if (!ReleaseApplication.SaveApplication())  return null;
+         
+
+            // 2 - Handle Release Detained License
+            clsDetainedLicense DetainedLicense = this.GetDetainedLicenseInfo();
+
+            if (DetainedLicense == null) return null;
+
+            DetainedLicense.ReleaseApplicationID = ReleaseApplication.ApplicationID;
+            DetainedLicense.ReleaseDate = DateTime.Now;
+            DetainedLicense.ReleasedByUserID = CurrentUserID;
+            DetainedLicense.IsReleased = true;
+
+            if (!DetainedLicense.Save()) {
+                return null;
+            }
+
+            return DetainedLicense;
+
+        }
+            
+
+
 
 
         public clsLicense RenewLicense(string Notes, int CurrentUserID) {

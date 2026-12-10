@@ -121,6 +121,19 @@ namespace DVLD_BusinessLogicLayer {
             }
         }
 
+        static public clsDetainedLicense FindDetaindLicenseByLicenseID(int LicneseID) {
+
+            clsDetainedLicenseDTO DTO = clsDetainedLicenseData.FindDetaindLicenseByLicenseID(LicneseID);
+
+            if (DTO != null) {
+
+                return _MapDTOToDetainedLicense(DTO);
+            }
+            else {
+                return null;
+            }
+        }
+
         static public DataTable ListDetainedLicenses() {
 
             return clsDetainedLicenseData.ListDetainedLicenses();
