@@ -68,7 +68,11 @@ namespace DVLD_BusinessLogicLayer {
         public enIssueReason IssueReason { get; set; }
         public string Notes { get; set; }
         public bool IsActive { get; set; }
-        public bool IsDetained { get; set; } = false;
+        public bool IsDetained {
+            get {
+                return this.IsLicenseDetained();
+            }
+        }
         public float PaidFees { get; set; }
         public string IssueReasonText {
             get {
@@ -226,6 +230,10 @@ namespace DVLD_BusinessLogicLayer {
             return (DateTime.Now > this.ExpirationDate);
         }
 
+        private bool IsLicenseDetained() {
+            return clsDetainedLicenseData.IsLicenseDetained(this.LicenseID);
+        }
+
         public bool DeactivateLicense() {
 
             return clsLicenseData.DeactivateLicense(this.LicenseID);
@@ -257,6 +265,26 @@ namespace DVLD_BusinessLogicLayer {
         // Release Detained License
         // Renew License
         // Replace
+
+        public int DetainLicense(int UserID, float FineFees) {
+
+            clsDetainedLicense DetainedLicense = new clsDetainedLicense();
+
+            DetainedLicense.LicenseID = this.LicenseID;
+            DetainedLicense.CreatedByUserID = UserID;
+            DetainedLicense.FineFees = FineFees;
+
+
+            if (!DetainedLicense.Save()) {
+                return -1;
+            }
+            else {
+                return DetainedLicense.DetentionID;
+            }
+
+        }
+
+
         public clsLicense RenewLicense(string Notes, int CurrentUserID) {
 
 

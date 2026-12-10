@@ -301,6 +301,44 @@ namespace DVLD_DataAccessLayer {
             return (rowAffacted > 0);
         }
 
+        static public bool IsLicenseDetained(int LicenseID) {
+
+            bool IsDetained = false;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"SELECT Found = 1 FROM DetainedLicenses 
+                             WHERE LicenseID = @LicenseID AND IsReleased = 0 ; ";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@LicenseID", LicenseID);
+
+            try {
+                Connection.Open();
+
+                object res = Command.ExecuteScalar();
+
+                if(res == null) {
+                    IsDetained = false;
+                }
+                else {
+                    IsDetained = true;
+                }
+            }
+            catch (Exception Ex) {
+
+                IsDetained = false;
+
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+            return IsDetained;
+        }
+
 
     }
 }
