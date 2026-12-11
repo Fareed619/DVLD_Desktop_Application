@@ -60,25 +60,25 @@ namespace DVLD_PresentationLayer.Applications.Release_Detained_License {
                 return;
             }
 
-            clsDetainedLicense DetainedLicense = _License.GetDetainedLicenseInfo();
+            //clsDetainedLicense DetainedLicense = _License.GetDetainedLicenseInfo();
             float ApplicationFees = clsApplicationType.Find((int)clsApplication.enApplicationType.ReleaseDetainedDrivingLicsense).ApplicationTypeFees;
 
-            if(DetainedLicense == null) {
-                MessageBox.Show("Detained License is not Found", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                _ResetDefaultValues();
-                return;
-            }
+            //if(DetainedLicense == null) {
+            //    MessageBox.Show("Detained License is not Found", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    _ResetDefaultValues();
+            //    return;
+            //}
 
 
             // Fill Existing Info
-            lblDetentionID.Text = DetainedLicense.DetentionID.ToString();
-            lblDetentionDate.Text = DetainedLicense.DetentionDate.ToShortDateString();
-            lblFineFees.Text = DetainedLicense.FineFees.ToString();
+            lblDetentionID.Text = _License.DetainedInfo.DetentionID.ToString();
+            lblDetentionDate.Text = _License.DetainedInfo.DetentionDate.ToShortDateString();
+            lblFineFees.Text = _License.DetainedInfo.FineFees.ToString();
 
             lblLicenseID.Text = _LicenseID.ToString();
             lblCreatedByUserID.Text = clsGlobal.CurrentUser.User.UserID.ToString();
             lblApplicationFees.Text = ApplicationFees.ToString();
-            lblTotalFees.Text = (DetainedLicense.FineFees + ApplicationFees).ToString();
+            lblTotalFees.Text = (_License.DetainedInfo.FineFees + ApplicationFees).ToString();
 
             btnRelease.Enabled = true;
             lblLinkShowLicenseHistory.Enabled = true;

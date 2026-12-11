@@ -175,5 +175,10 @@ namespace DVLD_BusinessLogicLayer {
             }
         }
 
+
+
+        public bool ReleaseDetainedLicense() {
+            return clsDetainedLicenseData.ReleaseDetainedLicense(_MapDetainedLicenseToDTO(this));
+        }
     }
 }

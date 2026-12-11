@@ -232,8 +232,8 @@ namespace DVLD_DataAccessLayer {
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = @"INSERT INTO DetainedLicenses(LicenseID, DetainDate, FineFees, CreatedByUserID, IsReleased, ReleaseDate, ReleasedByUserID, ReleaseApplicationID)
-                             VALUES(@LicenseID, @DetentionDate, @FineFees, @CreatedByUserID, @IsReleased, @ReleaseDate, @ReleasedByUserID, @ReleaseApplicationID);
+            string query = @"INSERT INTO DetainedLicenses(LicenseID, DetainDate, FineFees, CreatedByUserID, IsReleased)
+                             VALUES(@LicenseID, @DetentionDate, @FineFees, @CreatedByUserID, @IsReleased);
                              SELECT SCOPE_IDENTITY();";
 
             SqlCommand Command = new SqlCommand(query, Connection);
@@ -244,9 +244,9 @@ namespace DVLD_DataAccessLayer {
             Command.Parameters.AddWithValue("@CreatedByUserID", DetainedLicense.CreatedByUserID);
             Command.Parameters.AddWithValue("@IsReleased", DetainedLicense.IsReleased);
 
-            _AddNullableDate(Command, "@ReleaseDate", DetainedLicense.ReleaseDate);
-            _AddNullableInt(Command, "@ReleasedByUserID", DetainedLicense.ReleasedByUserID);
-            _AddNullableInt(Command, "@ReleaseApplicationID", DetainedLicense.ReleaseApplicationID);
+            //_AddNullableDate(Command, "@ReleaseDate", DetainedLicense.ReleaseDate);
+            //_AddNullableInt(Command, "@ReleasedByUserID", DetainedLicense.ReleasedByUserID);
+            //_AddNullableInt(Command, "@ReleaseApplicationID", DetainedLicense.ReleaseApplicationID);
 
 
             try {
@@ -298,6 +298,48 @@ namespace DVLD_DataAccessLayer {
             Command.Parameters.AddWithValue("@FineFees", DetainedLicense.FineFees);
             Command.Parameters.AddWithValue("@CreatedByUserID", DetainedLicense.CreatedByUserID);
             Command.Parameters.AddWithValue("@IsReleased", DetainedLicense.IsReleased);
+
+            _AddNullableDate(Command, "@ReleaseDate", DetainedLicense.ReleaseDate);
+            _AddNullableInt(Command, "@ReleasedByUserID", DetainedLicense.ReleasedByUserID);
+            _AddNullableInt(Command, "@ReleaseApplicationID", DetainedLicense.ReleaseApplicationID);
+
+
+
+            try {
+                Connection.Open();
+
+                rowAffacted = Command.ExecuteNonQuery();
+
+
+            }
+            catch (Exception ex) {
+                //throw new Exception("Error in clsManagePeopleData.Find: " + ex.Message);
+                rowAffacted = 0;
+
+            }
+            finally {
+                Connection.Close();
+            }
+
+
+            return (rowAffacted > 0);
+        }
+
+        static public bool ReleaseDetainedLicense(clsDetainedLicenseDTO DetainedLicense) {
+
+            int rowAffacted = 0;
+
+            SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
+
+            string query = @"UPDATE DetainedLicenses
+                             SET IsReleased = 1, ReleaseDate = @ReleaseDate,
+                             ReleasedByUserID = @ReleasedByUserID,
+                             ReleaseApplicationID = @ReleaseApplicationID
+                             WHERE DetainID = @DetentionID; ";
+
+            SqlCommand Command = new SqlCommand(query, Connection);
+
+            Command.Parameters.AddWithValue("@DetentionID", DetainedLicense.DetentionID);
 
             _AddNullableDate(Command, "@ReleaseDate", DetainedLicense.ReleaseDate);
             _AddNullableInt(Command, "@ReleasedByUserID", DetainedLicense.ReleasedByUserID);
