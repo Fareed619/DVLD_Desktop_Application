@@ -244,7 +244,7 @@ namespace DVLD_PresentationLayer.Licenses.Detain_License {
         }
 
         private void showPerosnDetailsToolStripMenuItem_Click(object sender, EventArgs e) {
-            clsPerson Person = clsPerson.Find((string)dgvDetainedLicenses.CurrentRow.Cells["NatinoalNo"].Value);
+            clsPerson Person = clsPerson.Find((string)dgvDetainedLicenses.CurrentRow.Cells["NationalNo"].Value);
             if (Person == null) return;
 
             frmPersonDetails frm = new frmPersonDetails(Person.PersonID);

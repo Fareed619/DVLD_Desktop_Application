@@ -86,7 +86,7 @@ namespace DVLD_BusinessLogicLayer {
         public clsLicenseClass LicenseClass;
         public clsDriver Driver;
         public clsUser CreatedByUser;
-        public clsDetainedLicense DetainedInfo;
+        //public clsDetainedLicense DetainedInfo;
 
 
         //AddNew Constructor
@@ -125,7 +125,9 @@ namespace DVLD_BusinessLogicLayer {
             this.LicenseClass = clsLicenseClass.Find(this.LicenseClassID);
             this.Driver = clsDriver.FindByDriverID(this.DriverID);
             this.CreatedByUser = clsUser.Find(this.CreatedByUserID);
-            this.DetainedInfo = clsDetainedLicense.FindDetaindLicenseByLicenseID(this.LicenseID);
+
+            // Bug:Stack Overflow to be studied later
+            //this.DetainedInfo = clsDetainedLicense.FindDetaindLicenseByLicenseID(this.LicenseID);
 
             this._Mode = enMode.Update;
 
