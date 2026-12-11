@@ -108,6 +108,12 @@
     <Compile Include="Licenses\Controls\ctrlShowInternationalLicenseInfo.Designer.cs">
       <DependentUpon>ctrlShowInternationalLicenseInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Licenses\Detain License\frmListDetainedLicenses.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\Detain License\frmListDetainedLicenses.Designer.cs">
+      <DependentUpon>frmListDetainedLicenses.cs</DependentUpon>
+    </Compile>
     <Compile Include="Licenses\International Licenses\frmIssueInternatinoalLicense.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -345,6 +351,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Licenses\Controls\ctrlShowInternationalLicenseInfo.resx">
       <DependentUpon>ctrlShowInternationalLicenseInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Licenses\Detain License\frmListDetainedLicenses.resx">
+      <DependentUpon>frmListDetainedLicenses.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Licenses\International Licenses\frmIssueInternatinoalLicense.resx">
       <DependentUpon>frmIssueInternatinoalLicense.cs</DependentUpon>
@@ -721,6 +730,14 @@
   <ItemGroup>
     <None Include="Resources\Release Detained License 32.png" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="Resources\Detain 512.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Detained Driving License 32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Retake Test 32.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

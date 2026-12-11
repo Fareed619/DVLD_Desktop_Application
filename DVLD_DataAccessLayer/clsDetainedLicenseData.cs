@@ -102,7 +102,26 @@ namespace DVLD_DataAccessLayer {
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = "SELECT * FROM DetainedLicenses; ";
+            string query = @"SELECT 
+	                            DL.DetainID,
+	                            DL.LicenseID,
+	                            CAST(DL.DetainDate AS DATE) AS DetainDate,
+	                            DL.IsReleased,
+	                            DL.FineFees,
+	                            CAST(DL.ReleaseDate AS DATE) AS ReleaseDate,
+	                            P.NationalNo,
+	                            FullName = P.FirstName + ' ' + P.SecondName + ' ' + ISNULL(P.ThirdName, '') + P.LastName,
+	                            DL.ReleaseApplicationID
+                            FROM DetainedLicenses AS DL
+
+                            INNER JOIN Licenses  AS L
+	                            ON DL.LicenseID = L.LicenseID
+
+                            INNER JOIN Drivers AS D
+	                            ON L.DriverID = D.DriverID
+
+                            INNER JOIN People AS P
+	                            ON D.PersonID = P.PersonID;  ";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
