@@ -13,18 +13,34 @@ using System.Windows.Forms;
 namespace DVLD_PresentationLayer.Applications.Release_Detained_License {
 
     public partial class frmReleaseDetainedLicense : Form {
+
+        public event Action LiceenseReleased;
+
+        private void _OnLicenseReleased() {
+            LiceenseReleased?.Invoke();
+        }
+
+
         private int _LicenseID = -1;
         private clsLicense _License;
-
 
 
         public frmReleaseDetainedLicense() {
             InitializeComponent();
         }
+        public frmReleaseDetainedLicense(int LicenseID) {
+            InitializeComponent();
+            _LicenseID = LicenseID;
+
+        }
 
         private void frmReleaseDetainedLicense_Load(object sender, EventArgs e) {
             gbDetainInfo.Font = new Font("Microsoft Sans Serif", 12, FontStyle.Regular);
             _ResetDefaultValues();
+
+            if(_LicenseID != -1) {
+                ctrlLicenseInfoWithFilter1.LoadLicenseInfo(this._LicenseID);
+            }
         }
 
         private void ctrlLicenseInfoWithFilter1_LicenseSelected(int obj) {
@@ -104,6 +120,7 @@ namespace DVLD_PresentationLayer.Applications.Release_Detained_License {
             ctrlLicenseInfoWithFilter1.EnabledFilter = false;
             lblLinkShowNewLicense.Enabled = true;
 
+            _OnLicenseReleased();
             MessageBox.Show("License has been released successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
         }

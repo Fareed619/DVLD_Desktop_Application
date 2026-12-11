@@ -1,6 +1,8 @@
 ﻿using DVLD_BusinessLogicLayer;
 using DVLD_PresentationLayer.Applications.Detained_License;
 using DVLD_PresentationLayer.Applications.Release_Detained_License;
+using DVLD_PresentationLayer.Forms;
+using DVLD_PresentationLayer.Licenses.International_Licenses;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -150,11 +152,13 @@ namespace DVLD_PresentationLayer.Licenses.Detain_License {
 
         private void btnReleaseLicense_Click(object sender, EventArgs e) {
             frmReleaseDetainedLicense frm = new frmReleaseDetainedLicense();
+            frm.LiceenseReleased += _LoadDetainedLicensesIntoDGV;
             frm.ShowDialog();
         }
 
         private void btnDetainLicense_Click(object sender, EventArgs e) {
             frmDetainLicense frm = new frmDetainLicense();
+            frm.LicenseDetained += _LoadDetainedLicensesIntoDGV;
             frm.ShowDialog();
         }
 
@@ -237,6 +241,48 @@ namespace DVLD_PresentationLayer.Licenses.Detain_License {
         private void dgvDetainedLicenses_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e) {
             lblRecords.Text = $"#Records: {_RecordsCount}";
 
+        }
+
+        private void showPerosnDetailsToolStripMenuItem_Click(object sender, EventArgs e) {
+            clsPerson Person = clsPerson.Find((string)dgvDetainedLicenses.CurrentRow.Cells["NatinoalNo"].Value);
+            if (Person == null) return;
+
+            frmPersonDetails frm = new frmPersonDetails(Person.PersonID);
+            frm.ShowDialog();
+        }
+
+        private void showLicenseInfoToolStripMenuItem_Click(object sender, EventArgs e) {
+            frmShowLicenseInfo frm = new frmShowLicenseInfo((int)dgvDetainedLicenses.CurrentRow.Cells["LicenseID"].Value);
+            frm.ShowDialog();
+        }
+
+        private void showDriverLicensesHistoryToolStripMenuItem_Click(object sender, EventArgs e) {
+            clsPerson Person = clsPerson.Find((string)dgvDetainedLicenses.CurrentRow.Cells["NationalNo"].Value);
+            if (Person == null) return;
+
+            frmLicenseHistory frm = new frmLicenseHistory(Person.PersonID);
+            frm.ShowDialog();
+        }
+
+        private void releaseDetainedLicenseToolStripMenuItem_Click(object sender, EventArgs e) {
+            frmReleaseDetainedLicense frm = new frmReleaseDetainedLicense((int)dgvDetainedLicenses.CurrentRow.Cells["LicenseID"].Value);
+            frm.LiceenseReleased += _LoadDetainedLicensesIntoDGV;
+            frm.ShowDialog();
+        }
+
+        private void dgvDetainedLicenses_SelectionChanged(object sender, EventArgs e) {
+            if (dgvDetainedLicenses.SelectedRows.Count > 0) {
+                bool IsReleased = (bool)dgvDetainedLicenses.CurrentRow.Cells["IsReleased"].Value;
+
+                if (IsReleased) {
+                    releaseDetainedLicenseToolStripMenuItem.Enabled = false;
+                }
+                else {
+                    releaseDetainedLicenseToolStripMenuItem.Enabled = true;
+
+                }
+
+            }
         }
     }
 }

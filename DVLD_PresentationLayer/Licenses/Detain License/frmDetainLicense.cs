@@ -13,6 +13,13 @@ using System.Windows.Forms;
 namespace DVLD_PresentationLayer.Applications.Detained_License {
     public partial class frmDetainLicense : Form {
 
+        public event Action LicenseDetained;
+
+        private void _OnLicenseDetained() {
+            LicenseDetained?.Invoke();
+        }
+
+
         private int _LicenseID = -1;
         private clsLicense _License;
 
@@ -113,6 +120,7 @@ namespace DVLD_PresentationLayer.Applications.Detained_License {
             ctrlLicenseInfoWithFilter1.EnabledFilter = false;
             lblLinkShowNewLicense.Enabled = true;
             txtFineFees.ReadOnly = true;
+            _OnLicenseDetained();
             MessageBox.Show("License has been Detained Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
         }
