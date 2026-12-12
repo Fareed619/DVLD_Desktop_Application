@@ -118,7 +118,7 @@
             this.drivingLicensToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.drivingLicensToolStripMenuItem.Name = "drivingLicensToolStripMenuItem";
             this.drivingLicensToolStripMenuItem.Size = new System.Drawing.Size(430, 70);
-            this.drivingLicensToolStripMenuItem.Text = "Driving License Service";
+            this.drivingLicensToolStripMenuItem.Text = "Driving License Services";
             // 
             // newDrivingLicenseToolStripMenuItem
             // 
