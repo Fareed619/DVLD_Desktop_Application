@@ -494,11 +494,11 @@
             // lblName
             // 
             this.lblName.AutoSize = true;
-            this.lblName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblName.ForeColor = System.Drawing.Color.Brown;
             this.lblName.Location = new System.Drawing.Point(231, 71);
             this.lblName.Name = "lblName";
-            this.lblName.Size = new System.Drawing.Size(45, 25);
+            this.lblName.Size = new System.Drawing.Size(48, 25);
             this.lblName.TabIndex = 13;
             this.lblName.Text = "???";
             // 
