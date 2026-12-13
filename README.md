@@ -1,15 +1,12 @@
 # 🚗 Driving & Vehicle Licensing Department (DVLD)
 
-\<p align="center">
-&#x20; A comprehensive desktop application for managing driving license services.
-\</p>
+![C#](https://img.shields.io/badge/C%23-Programming_Language-239120?style=for-the-badge&logo=c-sharp&logoColor=white)
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/C%23-Programming_Language-239120?style=for-the-badge&logo=csharp&logoColor=white](https://img.shields.io/badge/C%23-Programming_Language-239120?style=for-the-badge\&logo=csharp\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/.NET_Framework-Desktop_Development-512BD4?style=for-the-badge&logo=dotnet&logoColor=white](https://img.shields.io/badge/.NET_Framework-Desktop_Development-512BD4?style=for-the-badge\&logo=dotnet\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/SQL_Server-Database-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white](https://img.shields.io/badge/SQL_Server-Database-CC2927?style=for-the-badge\&logo=microsoftsqlserver\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Architecture-3--Tier-blue?style=for-the-badge](https://img.shields.io/badge/Architecture-3--Tier-blue?style=for-the-badge)" />
-\</p>
+![.NET Framework](https://img.shields.io/badge/.NET_Framework-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
+
+![Windows Forms](https://img.shields.io/badge/Windows_Forms-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 
 ---
 
@@ -40,30 +37,20 @@ The project follows a **Three-Tier Architecture** to ensure separation of concer
 
 ### Dashboard
 
-\<p align="center">
-&#x20; \<img src="Screenshots/Dashboard.png" width="90%" alt="DVLD Dashboard" />
-\</p>
+<img src="Screenshots/Dashboard.png" width="75%" />
 
 ### People & User Management
 
-\<p align="center">
-&#x20; \<img src="Screenshots/ManagePeople.png" width="48%" alt="Manage People" />
-&#x20; \<img src="Screenshots/ManageUsers.png" width="48%" alt="Manage Users" />
-\</p>
+<img src="Screenshots/ManagePeople.png" width="48%" />
+
 
 ### Driving License Management
 
-\<p align="center">
-&#x20; \<img src="Screenshots/ManageDrivers.png" width="48%" alt="Manage Drivers" />
-&#x20; \<img src="Screenshots/LicenseApplications.png" width="48%" alt="License Applications" />
-\</p>
+<img src="Screenshots/ManageDrivers.png" width="48%" />
 
 ### License Services
 
-\<p align="center">
-&#x20; \<img src="Screenshots/DetainedLicenses.png" width="48%" alt="Detained Licenses" />
-&#x20; \<img src="Screenshots/ReleaseLicense.png" width="48%" alt="Release License" />
-\</p>
+<img src="Screenshots/ManageLocalDrivingLicenses.png" width="48%" />
 
 ---
 
@@ -102,17 +89,18 @@ The solution follows a **Three-Tier Architecture** with a Shared DTO layer.
 flowchart TD
     PL["Presentation Layer<br/>Windows Forms UI"]
     BL["Business Logic Layer<br/>Business Rules"]
-    DAL["Data Access Layer<br/>Database Operations"]
+    DAL["Data Access Layer<br/>ADO.NET / Database Operations"]
     DB[("Microsoft SQL Server")]
-    DTO["Shared DTO Layer<br/>Data Transfer Objects"]
+    DTO["Shared DTOs<br/>Data Transfer Objects"]
 
     PL --> BL
     BL --> DAL
     DAL --> DB
 
-    DTO -. Data Transfer .- PL
-    DTO -. Data Transfer .- BL
-    DTO -. Data Transfer .- DAL
+    PL -. uses .-> DTO
+    BL -. uses .-> DTO
+    DAL -. uses .-> DTO
+
 ```
 
 ### Solution Layers
@@ -138,11 +126,27 @@ The `Database` folder contains the database design documentation and scripts.
 | ERD               | Entity Relationship Diagram illustrating database relationships.      |
 | Relational Schema | Representation of the database tables, attributes, and relationships. |
 
+
+## 🗄️ER Diagram
+
+<img src="Database/Schema/ERD%20DVLD.png" width="75%" />
+
+## 🗄️ Relational Schema
+
+<img src="Database/Schema/Relational%20Schema%20DVLD.png" width="75%" />
+
+
 ---
 
 ## 🛠️ Technologies Used
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white](https://img.shields.io/badge/C%23-239120?style=flat-square\&logo=csharp\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Windows_Forms-512BD4?style=flat-square&logo=windows&logoColor=white](https://img.shields.io/badge/Windows_Forms-512BD4?style=flat-square\&logo=windows\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/.NET_Framework-512BD4?style=flat-square&logo=dotnet&logoColor=white](https://img.shields.io/badge/.NET_Framework-512BD4?style=flat-square\&logo=dotnet\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white](https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square\&logo=microsoftsqlserver\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/ADO.NET-Database_Access-blue?style=flat-square](https://img.shields.io/badge/ADO.NET-Database_Access-blue?style=flat-square)" />   \<img src="[https://img.shields.io/badge/Git-Version_Control-F05032?style=flat-square&logo=git&logoColor=white](https://img.shields.io/badge/Git-Version_Control-F05032?style=flat-square\&logo=git\&logoColor=white)" /> \</p>
+![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white)
+![Windows Forms](https://img.shields.io/badge/Windows_Forms-512BD4?style=flat-square&logo=windows&logoColor=white)
+![.NET Framework](https://img.shields.io/badge/.NET_Framework-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
+![ADO.NET](https://img.shields.io/badge/ADO.NET-Database_Access-blue?style=flat-square)
+![Git](https://img.shields.io/badge/Git-Version_Control-F05032?style=flat-square&logo=git&logoColor=white)
+
 
 ---
 
