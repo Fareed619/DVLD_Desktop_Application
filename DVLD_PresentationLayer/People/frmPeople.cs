@@ -31,6 +31,7 @@ namespace DVLD_PresentationLayer
         private void frmPeople_Load(object sender, EventArgs e) {
 
             _LoadPeopleIntoDataGridView();   // Direct Filter
+            _SetDGVSettings();
             _AddItemsToComboBoxFilter();
         }
  
@@ -39,6 +40,46 @@ namespace DVLD_PresentationLayer
         private void _LoadPeopleIntoDataGridView() {
             // Load the list of people into the DataGridView          
             dgvPeople.DataSource = clsPerson.ListPeopleView();
+        }
+
+        private void _SetDGVSettings() {
+
+            if (PeopleCount > 0) {
+
+                dgvPeople.Columns[0].Width = 130;
+                dgvPeople.Columns[0].HeaderText = "Person ID";
+
+                dgvPeople.Columns[1].Width = 140;
+                dgvPeople.Columns[1].HeaderText = "National No";
+
+                dgvPeople.Columns[2].Width = 200;
+                dgvPeople.Columns[2].HeaderText = "Full Name";
+
+                dgvPeople.Columns[3].Width = 120;
+                dgvPeople.Columns[3].HeaderText = "Birth Date";
+
+                dgvPeople.Columns[4].Width = 90;
+                dgvPeople.Columns[4].HeaderText = "Gender";
+
+                dgvPeople.Columns[5].Width = 120;
+                dgvPeople.Columns[5].HeaderText = "Address";
+
+                dgvPeople.Columns[6].Width = 130;
+                dgvPeople.Columns[6].HeaderText = "Phone";
+
+                dgvPeople.Columns[7].Width = 150;
+                dgvPeople.Columns[7].HeaderText = "Email";
+
+                dgvPeople.Columns[8].Width = 120;
+                dgvPeople.Columns[8].HeaderText = "Nationality";
+
+
+                // Font 
+                dgvPeople.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 11F, FontStyle.Bold);
+                dgvPeople.RowsDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular);
+
+            }
+
         }
 
         // Direct Filter
@@ -189,6 +230,13 @@ namespace DVLD_PresentationLayer
             personDetails.ShowDialog();
         }
 
-       
+        private void callToolStripMenuItem_Click(object sender, EventArgs e) {
+            MessageBox.Show("This Feature is not implemented yet.", "Not Implemented", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void sendMessageToolStripMenuItem_Click(object sender, EventArgs e) {
+            MessageBox.Show("This Feature is not implemented yet.", "Not Implemented", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+        }
     }
 }

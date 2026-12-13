@@ -271,7 +271,7 @@
             // 
             // pictureBox6
             // 
-            this.pictureBox6.Image = global::DVLD_PresentationLayer.Properties.Resources.send;
+            this.pictureBox6.Image = global::DVLD_PresentationLayer.Properties.Resources.send_email_32;
             this.pictureBox6.Location = new System.Drawing.Point(173, 156);
             this.pictureBox6.Name = "pictureBox6";
             this.pictureBox6.Size = new System.Drawing.Size(35, 25);
@@ -281,7 +281,7 @@
             // 
             // pictureBox5
             // 
-            this.pictureBox5.Image = global::DVLD_PresentationLayer.Properties.Resources.hash_key;
+            this.pictureBox5.Image = global::DVLD_PresentationLayer.Properties.Resources.Address_32;
             this.pictureBox5.Location = new System.Drawing.Point(173, 195);
             this.pictureBox5.Name = "pictureBox5";
             this.pictureBox5.Size = new System.Drawing.Size(35, 25);
@@ -291,7 +291,7 @@
             // 
             // pbGender
             // 
-            this.pbGender.Image = global::DVLD_PresentationLayer.Properties.Resources.woman;
+            this.pbGender.Image = global::DVLD_PresentationLayer.Properties.Resources.Man_32;
             this.pbGender.Location = new System.Drawing.Point(173, 121);
             this.pbGender.Name = "pbGender";
             this.pbGender.Size = new System.Drawing.Size(35, 25);
@@ -301,7 +301,7 @@
             // 
             // pictureBox9
             // 
-            this.pictureBox9.Image = global::DVLD_PresentationLayer.Properties.Resources.country;
+            this.pictureBox9.Image = global::DVLD_PresentationLayer.Properties.Resources.Country_32;
             this.pictureBox9.Location = new System.Drawing.Point(621, 187);
             this.pictureBox9.Name = "pictureBox9";
             this.pictureBox9.Size = new System.Drawing.Size(35, 25);
@@ -311,7 +311,7 @@
             // 
             // pictureBox8
             // 
-            this.pictureBox8.Image = global::DVLD_PresentationLayer.Properties.Resources.call;
+            this.pictureBox8.Image = global::DVLD_PresentationLayer.Properties.Resources.call_32;
             this.pictureBox8.Location = new System.Drawing.Point(621, 150);
             this.pictureBox8.Name = "pictureBox8";
             this.pictureBox8.Size = new System.Drawing.Size(35, 25);
@@ -321,7 +321,7 @@
             // 
             // pictureBox7
             // 
-            this.pictureBox7.Image = global::DVLD_PresentationLayer.Properties.Resources.calendar;
+            this.pictureBox7.Image = global::DVLD_PresentationLayer.Properties.Resources.Calendar_32;
             this.pictureBox7.Location = new System.Drawing.Point(621, 113);
             this.pictureBox7.Name = "pictureBox7";
             this.pictureBox7.Size = new System.Drawing.Size(35, 25);
@@ -341,7 +341,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::DVLD_PresentationLayer.Properties.Resources.username;
+            this.pictureBox1.Image = global::DVLD_PresentationLayer.Properties.Resources.User_32__2;
             this.pictureBox1.Location = new System.Drawing.Point(173, 43);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(35, 25);

@@ -46,7 +46,9 @@ namespace DVLD_PresentationLayer.Controls {
 
             // Syria is the default country
             //cmbCountry.SelectedIndex = cmbCountry.FindString("Syria") ;
-            cmbCountry.SelectedValue = 169; 
+            cmbCountry.SelectedValue = 169;
+
+            txtFirstName.Focus();
         }
 
         public void FillPersonInfoIntoCtrl(clsPerson PersonInfo) {
@@ -111,10 +113,10 @@ namespace DVLD_PresentationLayer.Controls {
         private void _SetImageBasedOnGender() {
 
             if (rbMale.Checked == true) {
-                pictureBoxProfilePhoto.Image = Properties.Resources.male;
+                pictureBoxProfilePhoto.Image = Properties.Resources.Male_512;
             }
             else {
-                pictureBoxProfilePhoto.Image = Properties.Resources.female;
+                pictureBoxProfilePhoto.Image = Properties.Resources.Female_512;
             }
         }
 

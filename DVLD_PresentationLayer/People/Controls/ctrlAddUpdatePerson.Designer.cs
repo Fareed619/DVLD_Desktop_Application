@@ -54,9 +54,11 @@
             this.label11 = new System.Windows.Forms.Label();
             this.linklblSetImage = new System.Windows.Forms.LinkLabel();
             this.pnlGender = new System.Windows.Forms.Panel();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.cmbCountry = new System.Windows.Forms.ComboBox();
+            this.linklblRemoveImage = new System.Windows.Forms.LinkLabel();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
-            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.pictureBoxProfilePhoto = new System.Windows.Forms.PictureBox();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
@@ -67,12 +69,10 @@
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.cmbCountry = new System.Windows.Forms.ComboBox();
-            this.linklblRemoveImage = new System.Windows.Forms.LinkLabel();
             this.pnlGender.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxProfilePhoto)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
@@ -343,6 +343,33 @@
             this.pnlGender.Size = new System.Drawing.Size(313, 60);
             this.pnlGender.TabIndex = 37;
             // 
+            // errorProvider1
+            // 
+            this.errorProvider1.ContainerControl = this;
+            // 
+            // cmbCountry
+            // 
+            this.cmbCountry.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbCountry.FormattingEnabled = true;
+            this.cmbCountry.Location = new System.Drawing.Point(640, 242);
+            this.cmbCountry.Name = "cmbCountry";
+            this.cmbCountry.Size = new System.Drawing.Size(166, 30);
+            this.cmbCountry.TabIndex = 38;
+            // 
+            // linklblRemoveImage
+            // 
+            this.linklblRemoveImage.AutoSize = true;
+            this.linklblRemoveImage.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.linklblRemoveImage.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.linklblRemoveImage.Location = new System.Drawing.Point(887, 358);
+            this.linklblRemoveImage.Name = "linklblRemoveImage";
+            this.linklblRemoveImage.Size = new System.Drawing.Size(90, 25);
+            this.linklblRemoveImage.TabIndex = 39;
+            this.linklblRemoveImage.TabStop = true;
+            this.linklblRemoveImage.Text = "Remove";
+            this.linklblRemoveImage.Visible = false;
+            this.linklblRemoveImage.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linklblRemoveImage_LinkClicked);
+            // 
             // pictureBox4
             // 
             this.pictureBox4.Image = global::DVLD_PresentationLayer.Properties.Resources.man;
@@ -363,13 +390,9 @@
             this.pictureBox5.TabIndex = 19;
             this.pictureBox5.TabStop = false;
             // 
-            // errorProvider1
-            // 
-            this.errorProvider1.ContainerControl = this;
-            // 
             // pictureBoxProfilePhoto
             // 
-            this.pictureBoxProfilePhoto.Image = global::DVLD_PresentationLayer.Properties.Resources.female;
+            this.pictureBoxProfilePhoto.Image = global::DVLD_PresentationLayer.Properties.Resources.Female_512;
             this.pictureBoxProfilePhoto.InitialImage = null;
             this.pictureBoxProfilePhoto.Location = new System.Drawing.Point(842, 104);
             this.pictureBoxProfilePhoto.Name = "pictureBoxProfilePhoto";
@@ -412,7 +435,7 @@
             // 
             // pictureBox9
             // 
-            this.pictureBox9.Image = global::DVLD_PresentationLayer.Properties.Resources.hash_key;
+            this.pictureBox9.Image = global::DVLD_PresentationLayer.Properties.Resources.Address_32;
             this.pictureBox9.Location = new System.Drawing.Point(188, 305);
             this.pictureBox9.Name = "pictureBox9";
             this.pictureBox9.Size = new System.Drawing.Size(43, 28);
@@ -422,7 +445,7 @@
             // 
             // pictureBox8
             // 
-            this.pictureBox8.Image = global::DVLD_PresentationLayer.Properties.Resources.country;
+            this.pictureBox8.Image = global::DVLD_PresentationLayer.Properties.Resources.Country_32;
             this.pictureBox8.Location = new System.Drawing.Point(578, 242);
             this.pictureBox8.Name = "pictureBox8";
             this.pictureBox8.Size = new System.Drawing.Size(43, 28);
@@ -432,7 +455,7 @@
             // 
             // pictureBox7
             // 
-            this.pictureBox7.Image = global::DVLD_PresentationLayer.Properties.Resources.send;
+            this.pictureBox7.Image = global::DVLD_PresentationLayer.Properties.Resources.send_email_32;
             this.pictureBox7.Location = new System.Drawing.Point(188, 242);
             this.pictureBox7.Name = "pictureBox7";
             this.pictureBox7.Size = new System.Drawing.Size(43, 28);
@@ -442,7 +465,7 @@
             // 
             // pictureBox6
             // 
-            this.pictureBox6.Image = global::DVLD_PresentationLayer.Properties.Resources.call;
+            this.pictureBox6.Image = global::DVLD_PresentationLayer.Properties.Resources.call_32;
             this.pictureBox6.Location = new System.Drawing.Point(578, 174);
             this.pictureBox6.Name = "pictureBox6";
             this.pictureBox6.Size = new System.Drawing.Size(43, 28);
@@ -452,7 +475,7 @@
             // 
             // pictureBox3
             // 
-            this.pictureBox3.Image = global::DVLD_PresentationLayer.Properties.Resources.calendar;
+            this.pictureBox3.Image = global::DVLD_PresentationLayer.Properties.Resources.Calendar_32;
             this.pictureBox3.Location = new System.Drawing.Point(578, 104);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(43, 28);
@@ -472,36 +495,13 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::DVLD_PresentationLayer.Properties.Resources.username;
+            this.pictureBox1.Image = global::DVLD_PresentationLayer.Properties.Resources.User_32__2;
             this.pictureBox1.Location = new System.Drawing.Point(188, 53);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(43, 28);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 4;
             this.pictureBox1.TabStop = false;
-            // 
-            // cmbCountry
-            // 
-            this.cmbCountry.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmbCountry.FormattingEnabled = true;
-            this.cmbCountry.Location = new System.Drawing.Point(640, 242);
-            this.cmbCountry.Name = "cmbCountry";
-            this.cmbCountry.Size = new System.Drawing.Size(166, 30);
-            this.cmbCountry.TabIndex = 38;
-            // 
-            // linklblRemoveImage
-            // 
-            this.linklblRemoveImage.AutoSize = true;
-            this.linklblRemoveImage.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.linklblRemoveImage.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.linklblRemoveImage.Location = new System.Drawing.Point(887, 358);
-            this.linklblRemoveImage.Name = "linklblRemoveImage";
-            this.linklblRemoveImage.Size = new System.Drawing.Size(90, 25);
-            this.linklblRemoveImage.TabIndex = 39;
-            this.linklblRemoveImage.TabStop = true;
-            this.linklblRemoveImage.Text = "Remove";
-            this.linklblRemoveImage.Visible = false;
-            this.linklblRemoveImage.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linklblRemoveImage_LinkClicked);
             // 
             // ctrlAddUpdatePerson
             // 
@@ -547,9 +547,9 @@
             this.Load += new System.EventHandler(this.ctrlAddUpdatePerson_Load);
             this.pnlGender.ResumeLayout(false);
             this.pnlGender.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxProfilePhoto)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();

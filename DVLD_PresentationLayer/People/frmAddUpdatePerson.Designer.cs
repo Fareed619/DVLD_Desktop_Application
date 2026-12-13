@@ -30,9 +30,9 @@
         {
             this.lblMain = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.txtPersonID = new System.Windows.Forms.TextBox();
             this.ctrlAddUpdatePerson1 = new DVLD_PresentationLayer.Controls.ctrlAddUpdatePerson();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -57,16 +57,6 @@
             this.label2.TabIndex = 2;
             this.label2.Text = "Person ID:";
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::DVLD_PresentationLayer.Properties.Resources.card;
-            this.pictureBox1.Location = new System.Drawing.Point(155, 108);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(47, 34);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 3;
-            this.pictureBox1.TabStop = false;
-            // 
             // txtPersonID
             // 
             this.txtPersonID.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -74,7 +64,7 @@
             this.txtPersonID.Name = "txtPersonID";
             this.txtPersonID.ReadOnly = true;
             this.txtPersonID.Size = new System.Drawing.Size(117, 28);
-            this.txtPersonID.TabIndex = 0;
+            this.txtPersonID.TabIndex = 2;
             this.txtPersonID.Text = "N/A";
             // 
             // ctrlAddUpdatePerson1
@@ -84,6 +74,16 @@
             this.ctrlAddUpdatePerson1.Name = "ctrlAddUpdatePerson1";
             this.ctrlAddUpdatePerson1.Size = new System.Drawing.Size(1028, 526);
             this.ctrlAddUpdatePerson1.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::DVLD_PresentationLayer.Properties.Resources.card;
+            this.pictureBox1.Location = new System.Drawing.Point(155, 108);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(47, 34);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 3;
+            this.pictureBox1.TabStop = false;
             // 
             // frmAddUpdatePerson
             // 
