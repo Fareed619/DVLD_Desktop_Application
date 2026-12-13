@@ -114,10 +114,10 @@
     <Compile Include="Licenses\Detain License\frmListDetainedLicenses.Designer.cs">
       <DependentUpon>frmListDetainedLicenses.cs</DependentUpon>
     </Compile>
-    <Compile Include="Licenses\International Licenses\frmIssueInternatinoalLicense.cs">
+    <Compile Include="Applications\International License\frmIssueInternatinoalLicense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Licenses\International Licenses\frmIssueInternatinoalLicense.Designer.cs">
+    <Compile Include="Applications\International License\frmIssueInternatinoalLicense.Designer.cs">
       <DependentUpon>frmIssueInternatinoalLicense.cs</DependentUpon>
     </Compile>
     <Compile Include="Licenses\International Licenses\frmShowInternatinoalLicenseInfo.cs">
@@ -126,10 +126,10 @@
     <Compile Include="Licenses\International Licenses\frmShowInternatinoalLicenseInfo.Designer.cs">
       <DependentUpon>frmShowInternatinoalLicenseInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="Licenses\Local Licenses\frmIssueLicense.cs">
+    <Compile Include="Applications\Local License\frmIssueLicense.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Licenses\Local Licenses\frmIssueLicense.Designer.cs">
+    <Compile Include="Applications\Local License\frmIssueLicense.Designer.cs">
       <DependentUpon>frmIssueLicense.cs</DependentUpon>
     </Compile>
     <Compile Include="Licenses\frmLicenseHistory.cs">
@@ -174,10 +174,10 @@
     <Compile Include="Applications\Local License\frmLocalDrivingLicenseApplications.Designer.cs">
       <DependentUpon>frmLocalDrivingLicenseApplications.cs</DependentUpon>
     </Compile>
-    <Compile Include="Applications\Local License\frmShowLocalDrivingLicenseApplicationInfo.cs">
+    <Compile Include="Licenses\Local Licenses\frmShowLocalDrivingLicenseApplicationInfo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Applications\Local License\frmShowLocalDrivingLicenseApplicationInfo.Designer.cs">
+    <Compile Include="Licenses\Local Licenses\frmShowLocalDrivingLicenseApplicationInfo.Designer.cs">
       <DependentUpon>frmShowLocalDrivingLicenseApplicationInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Classes\clsUtils.cs" />
@@ -355,13 +355,13 @@
     <EmbeddedResource Include="Licenses\Detain License\frmListDetainedLicenses.resx">
       <DependentUpon>frmListDetainedLicenses.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Licenses\International Licenses\frmIssueInternatinoalLicense.resx">
+    <EmbeddedResource Include="Applications\International License\frmIssueInternatinoalLicense.resx">
       <DependentUpon>frmIssueInternatinoalLicense.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Licenses\International Licenses\frmShowInternatinoalLicenseInfo.resx">
       <DependentUpon>frmShowInternatinoalLicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Licenses\Local Licenses\frmIssueLicense.resx">
+    <EmbeddedResource Include="Applications\Local License\frmIssueLicense.resx">
       <DependentUpon>frmIssueLicense.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Licenses\frmLicenseHistory.resx">
@@ -385,7 +385,7 @@
     <EmbeddedResource Include="Applications\Local License\frmLocalDrivingLicenseApplications.resx">
       <DependentUpon>frmLocalDrivingLicenseApplications.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Applications\Local License\frmShowLocalDrivingLicenseApplicationInfo.resx">
+    <EmbeddedResource Include="Licenses\Local Licenses\frmShowLocalDrivingLicenseApplicationInfo.resx">
       <DependentUpon>frmShowLocalDrivingLicenseApplicationInfo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Login\frmLogin.resx">
