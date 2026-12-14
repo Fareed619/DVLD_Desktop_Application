@@ -31,7 +31,8 @@ namespace DVLD_DataAccessLayer {
                                 )
                              FROM Drivers AS D
                              INNER JOIN People AS P
-                                ON D.PersonID = P.PersonID ;";
+                                ON D.PersonID = P.PersonID 
+                            ORDER BY D.CreatedDate DESC ;";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 

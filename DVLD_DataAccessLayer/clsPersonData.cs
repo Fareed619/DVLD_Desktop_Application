@@ -200,7 +200,9 @@ namespace DVLD_DataAccessLayer {
 
             SqlConnection Connection = new SqlConnection(clsSettings.ConnectionString);
 
-            string query = @"SELECT * FROM PeopleView";
+            string query = @"SELECT * 
+                            FROM PeopleView
+                            ORDER BY PersonID DESC;  ";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 

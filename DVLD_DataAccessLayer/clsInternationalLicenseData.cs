@@ -42,7 +42,8 @@ namespace DVLD_DataAccessLayer {
 	                            IssueDate,
 	                            ExpirationDate,
 	                            IsActive
-                            FROM InternationalLicenses; ";
+                            FROM InternationalLicenses
+                            ORDER BY InternationalLicenseID DESC ; ";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
