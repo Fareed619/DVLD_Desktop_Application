@@ -25,7 +25,7 @@ namespace DVLD_DataAccessLayer {
 
             string query = @"SELECT *
                             FROM LocalDrivingLicenseApplicationViewFD
-                            ORDER BY ApplicationDate DESC;";
+                            ORDER BY LocalDrivingLicenseApplicationID DESC;";
 
             SqlCommand Command = new SqlCommand(query, Connection);
 
